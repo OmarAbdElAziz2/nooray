@@ -9,7 +9,6 @@
     "dev": "node --watch server/index.js",
     "seed": "node server/seed.js",
     "seed:fresh": "node server/seed.js --fresh",
-    "smoke": "node scripts/smoke.js",
     "build:data": "node scripts/build-static-data.js",
     "e2e": "node scripts/e2e.js"
   },
