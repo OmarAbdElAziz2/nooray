@@ -61,6 +61,31 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
     : fail('home sections', JSON.stringify(home));
   home.cssLoaded.includes('251, 245, 230') ? pass('stylesheet loaded from subpath') : fail('css path', home.cssLoaded);
   home.heroImg > 0 ? pass('hero photograph loads', `${home.heroImg}px`) : fail('hero image broken');
+
+  // ---- footer credit + Persian typography ----
+  const credit = await page.evaluate(() => {
+    const a = document.querySelector('.footer-credit a');
+    const hero = document.querySelector('.hero h1');
+    const brands = document.querySelector('.brands-title');
+    return {
+      text: a ? a.parentElement.innerText.trim() : '',
+      href: a ? a.href : '',
+      heroSpacing: hero ? getComputedStyle(hero).letterSpacing : '',
+      brandsSpacing: brands ? getComputedStyle(brands).letterSpacing : '',
+      bodyLine: getComputedStyle(document.body).lineHeight,
+      bodySize: getComputedStyle(document.body).fontSize,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  credit.text.includes('Omar Abdelaziz') && credit.href === 'https://github.com/OmarAbdElAziz2'
+    ? pass('footer credit links to GitHub', credit.text)
+    : fail('footer credit', JSON.stringify(credit));
+  credit.heroSpacing === 'normal' && credit.brandsSpacing === 'normal'
+    ? pass('no letter-spacing on Persian headings', `${credit.heroSpacing}/${credit.brandsSpacing}`)
+    : fail('letter-spacing on Arabic script', JSON.stringify(credit));
+  const lh = parseFloat(credit.bodyLine) / parseFloat(credit.bodySize);
+  lh >= 1.7 ? pass('Persian line-height has descender room', lh.toFixed(2)) : fail('line-height', String(lh));
+  credit.overflow <= 0 ? pass('no horizontal overflow on home') : fail('home overflows', String(credit.overflow));
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 600) {
       window.scrollTo(0, y);
@@ -117,16 +142,90 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
   await page.click('#admin-login-form button[type="submit"]');
   await page.waitForSelector('#admin-dashboard:not(.hidden)', { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 900));
+  const statCount = await page.evaluate(() => document.querySelectorAll('.admin-stats .stat-card').length);
+  await page.evaluate(() => {
+    [...document.querySelectorAll('#admin-nav button')].find((b) => b.textContent.includes('سفارش')).click();
+  });
+  await new Promise((r) => setTimeout(r, 500));
   const admin = await page.evaluate(() => ({
-    stats: document.querySelectorAll('#admin-stats .stat-card').length,
-    rows: document.querySelectorAll('#orders-table tbody tr').length,
+    rows: document.querySelectorAll('#admin-main tbody tr').length,
     text: document.body.innerText,
   }));
+  admin.stats = statCount;
   admin.text.includes(orderNumber)
     ? pass('admin lists the new order', orderNumber)
     : fail('admin missing order', orderNumber);
   admin.stats === 8 ? pass('admin stats render') : fail('admin stats', String(admin.stats));
   await shot('05-admin');
+
+  // ---- admin dashboard: create, edit, delete, settings ----
+  await page.goto(`${BASE}/admin.html`, { waitUntil: 'networkidle2' });
+  await page.waitForSelector('#admin-dashboard:not(.hidden)', { timeout: 15000 });
+  await new Promise((r) => setTimeout(r, 700));
+  const dash = await page.evaluate(() => ({
+    nav: document.querySelectorAll('#admin-nav button').length,
+    stats: document.querySelectorAll('.admin-stats .stat-card').length,
+    recent: document.querySelectorAll('#admin-main tbody tr').length,
+  }));
+  dash.nav >= 10 && dash.stats === 8
+    ? pass('admin dashboard panels', JSON.stringify(dash))
+    : fail('admin dashboard', JSON.stringify(dash));
+
+  const openPanel = async (label) => {
+    await page.evaluate((text) => {
+      [...document.querySelectorAll('#admin-nav button')].find((b) => b.textContent.includes(text)).click();
+    }, label);
+    await new Promise((r) => setTimeout(r, 400));
+  };
+
+  await openPanel('محصولات');
+  const before = await page.evaluate(() => document.querySelectorAll('#admin-main tbody tr').length);
+  await page.evaluate(() => document.querySelector('[data-new="products"]').click());
+  await page.waitForSelector('#editor-form');
+  await page.type('#fld-name', 'عینک آزمون پنل');
+  await page.type('#fld-price', '1750000');
+  await page.select('#fld-category', 'men');
+  await page.type('#fld-images', 'img/p-aviator.jpg');
+  await page.click('#editor-form button[type="submit"]');
+  await new Promise((r) => setTimeout(r, 1000));
+  const created = await page.evaluate(() => document.querySelector('#admin-main tbody').innerText.includes('عینک آزمون پنل'));
+  const after = await page.evaluate(() => document.querySelectorAll('#admin-main tbody tr').length);
+  created && after === before + 1 ? pass('admin creates a product', `${before} → ${after}`) : fail('admin create', `${before} → ${after}`);
+
+  await page.evaluate(() => {
+    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('عینک آزمون پنل'));
+    row.querySelector('[data-edit]').click();
+  });
+  await page.waitForSelector('#editor-form');
+  await page.evaluate(() => { document.querySelector('#fld-price').value = ''; });
+  await page.type('#fld-price', '1990000');
+  await page.click('#editor-form button[type="submit"]');
+  await new Promise((r) => setTimeout(r, 1000));
+  const edited = await page.evaluate(() => {
+    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('عینک آزمون پنل'));
+    return row ? row.innerText : '';
+  });
+  edited.includes('۱٬۹۹۰٬۰۰۰') ? pass('admin edits a product') : fail('admin edit', edited.replace(/\n/g, ' | '));
+
+  await page.evaluate(() => {
+    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('عینک آزمون پنل'));
+    row.querySelector('[data-del]').click();
+  });
+  await page.waitForSelector('#confirm-backdrop.open', { timeout: 5000 });
+  const confirmText = await page.evaluate(() => document.querySelector('#confirm-box').innerText);
+  await page.click('#confirm-yes');
+  await new Promise((r) => setTimeout(r, 1000));
+  const deleted = await page.evaluate(() => !document.querySelector('#admin-main tbody').innerText.includes('عینک آزمون پنل'));
+  confirmText.includes('حذف') && deleted ? pass('admin deletes after confirmation') : fail('admin delete', confirmText.slice(0, 40));
+
+  await openPanel('تنظیمات');
+  await page.evaluate(() => { document.querySelector('#fld-phone').value = ''; });
+  await page.type('#fld-phone', '۰۲۱-۹۱۰۰۲۰۳۰');
+  await page.click('#settings-form button[type="submit"]');
+  await new Promise((r) => setTimeout(r, 900));
+  const footerPhone = await page.evaluate(() => document.querySelector('.site-footer .footer-contact').innerText);
+  footerPhone.includes('۹۱۰۰۲۰۳۰') ? pass('settings save reaches the footer') : fail('settings did not reach footer', footerPhone.replace(/\n/g, ' | '));
+  await shot('05b-admin-content');
 
   // ---- customer login ----
   await page.goto(`${BASE}/login.html`, { waitUntil: 'networkidle2' });

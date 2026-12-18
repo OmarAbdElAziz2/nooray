@@ -7,6 +7,26 @@
 
   const nf = new Intl.NumberFormat('fa-IR');
 
+  /* Site settings come from the admin panel (stored by the data layer) and
+     fall back to the seeded defaults, so the header and footer always render. */
+  const SETTINGS_FALLBACK = {
+    brandName: 'NOORAY',
+    brandNameFa: 'نورای',
+    tagline: 'عینک آفتابی اورجینال با ضمانت اصالت',
+    phone: '۰۲۱-۲۲۱۳۴۵۶۷',
+    phoneHref: '02122134567',
+    email: 'hello@nooray.ir',
+    address: 'تهران، خیابان ولیعصر، بالاتر از پارک‌وی، پلاک ۲۳۴۱',
+    hours: 'شنبه تا پنجشنبه، ۱۰ تا ۲۱',
+    instagram: 'https://instagram.com',
+    telegram: 'https://telegram.org',
+    whatsapp: 'https://wa.me/989121234567',
+  };
+  function settings() {
+    const live = (window.NoorayData && window.NoorayData.settings && window.NoorayData.settings()) || {};
+    return Object.assign({}, SETTINGS_FALLBACK, live);
+  }
+
   const fmtNum = (n) => nf.format(Math.round(Number(n) || 0));
   const toman = (n) => `${fmtNum(n)} <small>تومان</small>`;
   const fa = (v) => String(v).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -156,7 +176,7 @@
         <div class="container topbar-inner">
           <div class="topbar-note">${icons.truck}<span class="topbar-long">ارسال رایگان برای سفارش‌های بالای ${fmtNum(FREE_SHIPPING)} تومان</span><span class="topbar-short">ارسال رایگان بالای ۲ میلیون تومان</span></div>
           <div class="topbar-links">
-            <a href="tel:02122134567">۰۲۱-۲۲۱۳۴۵۶۷</a>
+            <a href="tel:${settings().phoneHref}">${settings().phone}</a>
             <span class="dot"></span>
             <a href="shop.html?sort=newest">تازه رسیده‌ها</a>
             <span class="dot"></span>
@@ -166,10 +186,10 @@
       </div>
       <header class="site-header">
         <div class="container header-inner">
-          <a class="logo" href="index.html" aria-label="نورای، صفحه اصلی">
+          <a class="logo" href="index.html" aria-label="${settings().brandNameFa}، صفحه اصلی">
             ${sunMark}
             <span>
-              <span class="logo-word">NOORAY</span>
+              <span class="logo-word">${settings().brandName}</span>
               <span class="logo-sub">EYEWEAR · TEHRAN</span>
             </span>
           </a>
@@ -305,6 +325,7 @@
   function renderFooter() {
     const host = document.getElementById('site-footer');
     if (!host) return;
+    const st = settings();
     host.innerHTML = `
       <footer class="site-footer">
         <div class="container">
@@ -312,13 +333,13 @@
             <div class="footer-about">
               <a class="logo" href="index.html">
                 ${sunMark}
-                <span><span class="logo-word">NOORAY</span><span class="logo-sub">EYEWEAR · TEHRAN</span></span>
+                <span><span class="logo-word">${st.brandName}</span><span class="logo-sub">EYEWEAR · TEHRAN</span></span>
               </a>
-              <p>نورای از سال ۱۳۹۸ عینک آفتابی اورجینال با لنز UV400 می‌فروشد. دو شعبه در تهران و شعبه‌هایی در مشهد و شیراز، با ضمانت اصالت و امکان تعویض تا ۷ روز.</p>
+              <p>${st.brandNameFa} از سال ۱۳۹۸ عینک آفتابی با لنز UV400 می‌فروشد. دو شعبه در تهران و شعبه‌هایی در مشهد و شیراز، با ضمانت اصالت و امکان تعویض تا ۷ روز.</p>
               <div class="socials mt-2">
-                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="اینستاگرام">${icons.instagram}</a>
-                <a href="https://telegram.org" target="_blank" rel="noopener" aria-label="تلگرام">${icons.telegram}</a>
-                <a href="https://wa.me/989121234567" target="_blank" rel="noopener" aria-label="واتس‌اپ">${icons.whatsapp}</a>
+                <a href="${st.instagram}" target="_blank" rel="noopener" aria-label="اینستاگرام">${icons.instagram}</a>
+                <a href="${st.telegram}" target="_blank" rel="noopener" aria-label="تلگرام">${icons.telegram}</a>
+                <a href="${st.whatsapp}" target="_blank" rel="noopener" aria-label="واتس‌اپ">${icons.whatsapp}</a>
               </div>
             </div>
             <div class="footer-col">
@@ -333,22 +354,23 @@
               <h4>پشتیبانی</h4>
               <a href="index.html#branches">آدرس شعب</a>
               <a href="account.html">پیگیری سفارش</a>
-              <a href="index.html#journal">مجله نورای</a>
+              <a href="index.html#journal">مجله ${st.brandNameFa}</a>
               <a href="index.html#newsletter">خبرنامه</a>
               <a href="login.html">ورود و ثبت‌نام</a>
             </div>
             <div class="footer-col">
               <h4>تماس با ما</h4>
               <ul class="footer-contact">
-                <li>${icons.pin}<span>تهران، خیابان ولیعصر، بالاتر از پارک‌وی، پلاک ۲۳۴۱</span></li>
-                <li>${icons.phone}<span style="direction:ltr">۰۲۱-۲۲۱۳۴۵۶۷</span></li>
-                <li>${icons.user}<span>hello@nooray.ir</span></li>
+                <li>${icons.pin}<span>${st.address}</span></li>
+                <li>${icons.phone}<span style="direction:ltr">${st.phone}</span></li>
+                <li>${icons.user}<span>${st.email}</span></li>
               </ul>
+              <p class="footer-hours" style="margin-top:10px">${st.hours}</p>
             </div>
           </div>
           <div class="footer-bottom">
-            <span>© ۱۴۰۵ نورای · تمام حقوق محفوظ است.</span>
-            <span>ساخته‌شده با ☀️ در تهران</span>
+            <span>© ۱۴۰۵ ${st.brandNameFa} · تمام حقوق محفوظ است.</span>
+            <span class="footer-credit">تصميم وتطوير <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">Omar Abdelaziz</a></span>
           </div>
         </div>
       </footer>`;

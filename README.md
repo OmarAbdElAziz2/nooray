@@ -21,9 +21,25 @@ The demo runs two ways from the same code:
 | Customer | `demo@nooray.ir`  | `demo1234`  |
 | Admin    | `admin@nooray.ir` | `admin1234` |
 
-The admin dashboard lives at `admin.html`. It lists every order placed on that browser (including
-the three seeded sample orders), lets you change an order status, and shows newsletter/contact
-messages, products and customers.
+The admin dashboard lives at `admin.html`. It is a full control panel, not just an order table:
+
+| Panel | What it does |
+| ----- | ------------ |
+| داشبورد | Revenue, order counts, items sold, average order, low-stock list, five newest orders |
+| سفارش‌ها | Every order (seeded + placed in this browser), status change, delete |
+| محصولات | Create / edit / delete products: name, slug, category, price, old price, stock, badge, lens, frame, colours, images, features, description, rating, bestseller/new flags |
+| دسته‌بندی‌ها | Create / edit / delete categories (a category with products cannot be deleted) |
+| شعبه‌ها | Create / edit / delete branches with city, address, phone, hours, map link |
+| نظرات مشتریان | Create / edit / delete the reviews shown on product pages |
+| مقالات مجله | Create / edit / delete journal posts |
+| پیام‌ها | Newsletter and contact messages, mark handled, delete |
+| مشتریان | Registered customers |
+| تنظیمات سایت | Shop name (Persian + Latin), tagline, phone, email, address, hours, social links |
+
+Every write is validated (required fields, numbers, unique slugs, existing category/product),
+deleting asks for confirmation first, and the panel re-reads the list after each change. Settings
+feed the header and footer of every page, so a saved phone number shows up on the storefront
+immediately.
 
 ## Pages
 
@@ -111,13 +127,21 @@ Standalone (`server/index.js`) it is mounted at `/api`. **Mount slug: `nooray`.*
 | GET    | `/auth/me/orders`                 | user  | My orders                            |
 | POST   | `/orders`                         | guest | Create an order (prices re-read from DB) |
 | GET    | `/orders/track/:orderNumber`      | –     | Order status                         |
+| GET    | `/settings`                       | –     | Site name, phone, address, hours     |
 | GET    | `/admin/stats`                    | admin | Revenue, counts, recent orders       |
 | GET    | `/admin/orders?status=`           | admin | All orders                           |
 | PATCH  | `/admin/orders/:id`               | admin | Change order status                  |
-| GET    | `/admin/products`                 | admin | Catalogue for the admin table        |
-| PATCH  | `/admin/products/:id`             | admin | Update price / stock                 |
+| DELETE | `/admin/orders/:id`               | admin | Remove an order                      |
 | GET    | `/admin/messages`                 | admin | Newsletter + contact messages        |
+| PATCH  | `/admin/messages/:id`             | admin | Mark a message handled               |
+| DELETE | `/admin/messages/:id`             | admin | Remove a message                     |
 | GET    | `/admin/customers`                | admin | Registered customers                 |
+| GET    | `/admin/settings`                 | admin | Current site settings                |
+| PATCH  | `/admin/settings`                 | admin | Update site settings                 |
+| GET    | `/admin/{products\|categories\|branches\|posts\|reviews}` | admin | Content lists |
+| POST   | `/admin/{collection}`             | admin | Create a content item                |
+| PATCH  | `/admin/{collection}/:id`         | admin | Update a content item (slug or id)   |
+| DELETE | `/admin/{collection}/:id`         | admin | Delete a content item                |
 
 ## Structure
 
@@ -127,7 +151,7 @@ server/
   router.js           self-contained API router, mountable at /api/<slug>
   db.js               Mongo connection (MONGODB_URI + DB_NAME)
   seed.js             the seed: catalogue, branches, posts, reviews, users, orders
-  models/             Product, Category, Branch, Post, Review, Order, User, Message
+  models/             Product, Category, Branch, Post, Review, Order, User, Message, Settings
   routes/             catalog, auth, orders, admin
   middleware/auth.js  JWT sign/verify, requireAuth, requireAdmin
 public/
@@ -142,6 +166,7 @@ public/
 scripts/
   build-static-data.js  regenerates public/js/data.js from the seed
   e2e.js                browser test: browse → cart → checkout → admin
+  verify-deployed.js    the same pass against a live URL, plus dashboard CRUD and footer credit
 ```
 
 ## Regenerating the static catalogue
@@ -153,9 +178,11 @@ npm run build:data   # reads server/seed.js, rewrites public/js/data.js
 ## Notes and limits
 
 - **The live demo has no server behind it.** Products, prices, ratings, branches, posts and reviews
-  come from the seeded module; orders, accounts and newsletter signups live in the visitor's
-  browser (`localStorage`). Clearing site data resets them, and orders are visible only in the
-  admin panel on that same browser.
+  come from the seeded module until the admin panel saves its own version; orders, accounts,
+  newsletter signups and panel edits live in the visitor's browser (`localStorage`). Clearing site
+  data resets them, and orders are visible only in the admin panel on that same browser.
+- Content edited in the dashboard is stored the same way: the seeded catalogue is the fallback,
+  the saved version wins, and `window.API_BASE` moves both to MongoDB unchanged.
 - Checkout is a demo: no payment is taken. "Paid online" simply records the chosen method.
 - Passwords in the static demo are checked client-side against the seeded accounts. The Express
   API uses bcrypt hashes and JWTs.

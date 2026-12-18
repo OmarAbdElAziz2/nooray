@@ -6,21 +6,22 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { products, categories, branches, posts, reviews } = require('../server/seed');
+const { products, categories, branches, posts, reviews, settings } = require('../server/seed');
 
 const outFile = path.join(__dirname, '..', 'public', 'js', 'data.js');
 
 const data = {
   generatedAt: new Date().toISOString(),
   brand: {
-    name: 'NOORAY',
-    nameFa: 'نورای',
-    tagline: 'عینک آفتابی اورجینال با ضمانت اصالت',
-    phone: '۰۲۱-۲۲۱۳۴۵۶۷',
-    email: 'hello@nooray.ir',
+    name: settings.brandName,
+    nameFa: settings.brandNameFa,
+    tagline: settings.tagline,
+    phone: settings.phone,
+    email: settings.email,
     freeShippingFrom: 2000000,
     shippingCost: 65000,
   },
+  settings,
   categories,
   products,
   branches,

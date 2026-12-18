@@ -155,25 +155,39 @@ async function shot(page, name, full = true) {
   await page.click('#admin-login-form button[type="submit"]');
   await page.waitForSelector('#admin-dashboard:not(.hidden)', { timeout: 8000 });
   await new Promise((r) => setTimeout(r, 800));
+  const openTab = async (label) => {
+    await page.evaluate((text) => {
+      [...document.querySelectorAll('#admin-nav button')].find((b) => b.textContent.includes(text)).click();
+    }, label);
+    await new Promise((r) => setTimeout(r, 450));
+  };
+  const statCount = await page.evaluate(() => document.querySelectorAll('.admin-stats .stat-card').length);
+  const navCount = await page.evaluate(() => document.querySelectorAll('#admin-nav button').length);
+  await openTab('سفارش');
   const admin = await page.evaluate(() => ({
-    stats: document.querySelectorAll('#admin-stats .stat-card').length,
-    orders: document.querySelectorAll('#orders-table tbody tr').length,
-    firstOrder: document.querySelector('#orders-table tbody tr td b')?.innerText || '',
-    products: document.querySelectorAll('#products-table tbody tr').length,
-    messages: document.querySelectorAll('#messages-table tbody tr').length,
+    orders: document.querySelectorAll('#admin-main tbody tr').length,
+    firstOrder: document.querySelector('#admin-main tbody tr td b')?.innerText || '',
     bodyText: document.body.innerText,
   }));
+  await openTab('محصولات');
+  admin.products = await page.evaluate(() => document.querySelectorAll('#admin-main tbody tr').length);
+  await openTab('پیام‌ها');
+  admin.messages = await page.evaluate(() => document.querySelectorAll('#admin-main tbody tr').length);
+  admin.stats = statCount;
+  admin.nav = navCount;
   admin.stats === 8 && admin.orders >= 1 ? ok('admin dashboard loads', JSON.stringify({ ...admin, bodyText: undefined })) : bad('admin dashboard', JSON.stringify({ ...admin, bodyText: undefined }));
   admin.bodyText.includes(orderNumber)
     ? ok('new order visible in admin', orderNumber)
     : bad('new order missing from admin table', orderNumber);
+  await openTab('سفارش');
   await autoScroll(page);
   await shot(page, '09-admin');
 
   // change an order status
-  await page.select('#orders-table tbody tr select', 'processing');
-  await new Promise((r) => setTimeout(r, 600));
-  ok('admin can change order status');
+  await page.select('#admin-main tbody tr select.status-select', 'processing');
+  await new Promise((r) => setTimeout(r, 700));
+  const newStatus = await page.evaluate(() => document.querySelector('#admin-main tbody tr select.status-select').value);
+  newStatus === 'processing' ? ok('admin can change order status') : bad('order status', newStatus);
 
   // ---- customer login ----
   await page.goto(`${BASE}/login.html`, { waitUntil: 'networkidle2' });

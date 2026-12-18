@@ -75,8 +75,8 @@
         </div>
         <div class="pdp-facts">
           <div class="fact"><b>ارسال ۲۴ ساعته</b><span>تهران و کرج</span></div>
-          <div class="fact"><b>۷ روز ضمانت</b><span>تعویض بی‌قید</span></div>
-          <div class="fact"><b>لنز UV400</b><span>آزمون روی هر بچ</span></div>
+          <div class="fact"><b>۷ روز ضمانت</b><span>تعویض بدون قید و شرط</span></div>
+          <div class="fact"><b>لنز UV400</b><span>آزمون UV روی هر محموله</span></div>
         </div>
       </div>`;
 
@@ -132,7 +132,7 @@
                     <div class="review-head">
                       <b>${r.author}</b>
                       ${N.starsHTML(r.rating)}
-                      ${r.verified ? '<span class="verified">خرید تاییدشده</span>' : ''}
+                      ${r.verified ? '<span class="verified">خرید تأییدشده</span>' : ''}
                     </div>
                     ${r.title ? `<b style="font-size:13px">${r.title}</b>` : ''}
                     <p>${r.body}</p>

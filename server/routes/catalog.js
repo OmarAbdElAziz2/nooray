@@ -5,6 +5,7 @@ const Branch = require('../models/Branch');
 const Post = require('../models/Post');
 const Review = require('../models/Review');
 const Message = require('../models/Message');
+const Settings = require('../models/Settings');
 
 const router = express.Router();
 
@@ -68,6 +69,15 @@ router.get('/products/:slug', async (req, res, next) => {
       Product.find({ category: product.category, slug: { $ne: product.slug } }).limit(4).lean(),
     ]);
     res.json({ product, reviews, related });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/settings', async (_req, res, next) => {
+  try {
+    const doc = await Settings.findOne({ key: 'site' }).lean();
+    res.json(doc || {});
   } catch (err) {
     next(err);
   }

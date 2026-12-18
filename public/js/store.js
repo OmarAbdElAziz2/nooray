@@ -14,6 +14,7 @@
     seeded: 'nooray.seeded.v1',
     token: 'nooray.token',
     user: 'nooray.user',
+    content: 'nooray.content.v1',
   };
 
   const read = (key, fallback) => {
@@ -160,6 +161,190 @@
   const orders = () => read(K.orders, []);
   const messages = () => read(K.messages, []);
 
+  /* ---- editable content ----
+     Everything the admin dashboard can change lives here. The seeded catalogue
+     is the fallback; once the panel saves, its version is stored locally and
+     every page reads that instead. */
+  const content = () => {
+    const saved = read(K.content, {});
+    const pick = (key, fallback) => (Array.isArray(saved[key]) ? saved[key] : fallback);
+    return {
+      products: pick('products', DATA.products),
+      categories: pick('categories', DATA.categories),
+      branches: pick('branches', DATA.branches),
+      posts: pick('posts', DATA.posts),
+      reviews: pick('reviews', DATA.reviews),
+      settings: Object.assign({}, DATA.settings || {}, saved.settings || {}),
+    };
+  };
+  const saveContent = (patch) => {
+    const cur = read(K.content, {});
+    write(K.content, Object.assign({}, cur, patch));
+  };
+
+  /* ---- editable collections: field rules used by the admin panel ---- */
+  const FIELD_LABELS = {
+    slug: 'نشانی صفحه',
+    name: 'نام',
+    tagline: 'شعار کوتاه',
+    category: 'دسته',
+    price: 'قیمت',
+    oldPrice: 'قیمت پیش از تخفیف',
+    rating: 'امتیاز',
+    reviewCount: 'تعداد نظر',
+    badge: 'برچسب',
+    colors: 'رنگ‌ها',
+    lens: 'لنز',
+    frame: 'فریم',
+    gender: 'مناسب برای',
+    stock: 'موجودی',
+    bestseller: 'پرفروش',
+    isNew: 'جدید',
+    description: 'توضیحات',
+    features: 'ویژگی‌ها',
+    images: 'تصاویر',
+    sortOrder: 'ترتیب نمایش',
+    caption: 'توضیح کوتاه',
+    image: 'تصویر',
+    city: 'شهر',
+    address: 'نشانی',
+    phone: 'تلفن',
+    hours: 'ساعات کاری',
+    mapUrl: 'لینک نقشه',
+    title: 'عنوان',
+    excerpt: 'خلاصه',
+    body: 'متن',
+    tag: 'برچسب',
+    readMinutes: 'زمان مطالعه',
+    featured: 'مقاله اصلی',
+    publishedAt: 'تاریخ انتشار',
+    productSlug: 'محصول',
+    author: 'نام نویسنده',
+    verified: 'خرید تأییدشده',
+  };
+
+  const COLLECTIONS = {
+    products: {
+      label: 'محصول',
+      prefix: 'prod',
+      fields: ['slug', 'name', 'tagline', 'category', 'price', 'oldPrice', 'rating', 'reviewCount', 'badge', 'colors', 'lens', 'frame', 'gender', 'stock', 'bestseller', 'isNew', 'description', 'features', 'images', 'sortOrder'],
+      required: ['name', 'category', 'price'],
+      numbers: ['price', 'oldPrice', 'rating', 'reviewCount', 'stock', 'sortOrder'],
+      lists: ['colors', 'features', 'images'],
+      booleans: ['bestseller', 'isNew'],
+      defaults: { rating: 4.5, reviewCount: 0, colors: [], features: [], images: [], stock: 0, sortOrder: 99, lens: 'UV400', frame: 'استات', gender: 'یونیسکس', badge: '' },
+      slugFrom: 'name',
+    },
+    categories: {
+      label: 'دسته‌بندی',
+      prefix: 'cat',
+      fields: ['slug', 'name', 'caption', 'image', 'sortOrder'],
+      required: ['name'],
+      numbers: ['sortOrder'],
+      lists: [],
+      booleans: [],
+      defaults: { sortOrder: 99, image: 'img/cat-men.jpg', caption: '' },
+      slugFrom: 'name',
+    },
+    branches: {
+      label: 'شعبه',
+      prefix: 'branch',
+      fields: ['name', 'city', 'address', 'phone', 'hours', 'mapUrl', 'sortOrder'],
+      required: ['name', 'city', 'address', 'phone'],
+      numbers: ['sortOrder'],
+      lists: [],
+      booleans: [],
+      defaults: { hours: 'شنبه تا پنجشنبه، ۱۰ تا ۲۱', sortOrder: 99, mapUrl: '' },
+    },
+    posts: {
+      label: 'مقاله',
+      prefix: 'post',
+      fields: ['slug', 'title', 'excerpt', 'body', 'image', 'tag', 'readMinutes', 'featured', 'publishedAt'],
+      required: ['title', 'excerpt'],
+      numbers: ['readMinutes'],
+      lists: [],
+      booleans: ['featured'],
+      defaults: { readMinutes: 4, tag: 'راهنما', image: 'img/blog-flatlay.jpg', author: 'تیم نورای' },
+      slugFrom: 'title',
+    },
+    reviews: {
+      label: 'نظر',
+      prefix: 'rev',
+      fields: ['productSlug', 'author', 'rating', 'title', 'body', 'verified'],
+      required: ['productSlug', 'author', 'body'],
+      numbers: ['rating'],
+      lists: [],
+      booleans: ['verified'],
+      defaults: { rating: 5, verified: true, title: '' },
+    },
+  };
+
+  const withIds = (list, prefix) => list.map((x, i) => ({ ...x, id: x.id || x.slug || `${prefix}-${i + 1}` }));
+
+  const toList = (v) =>
+    Array.isArray(v) ? v.map((x) => String(x).trim()).filter(Boolean) : String(v == null ? '' : v).split(/[,،\n]/).map((x) => x.trim()).filter(Boolean);
+
+  function normalizeItem(name, input, existing, list) {
+    const spec = COLLECTIONS[name];
+    if (!spec) throw err('این مجموعه در API وجود ندارد.', 404);
+    const src = existing ? { ...existing } : { ...spec.defaults };
+    for (const f of spec.fields) {
+      if (!(f in input)) continue;
+      const v = input[f];
+      if (spec.numbers.includes(f)) {
+        if (v === '' || v === null) { delete src[f]; continue; }
+        const n = Number(v);
+        if (Number.isNaN(n)) throw err(`«${FIELD_LABELS[f] || f}» باید عدد باشد.`);
+        src[f] = n;
+      } else if (spec.lists.includes(f)) {
+        src[f] = toList(v);
+      } else if (spec.booleans.includes(f)) {
+        src[f] = v === true || v === 'true' || v === 'on' || v === 1;
+      } else {
+        src[f] = String(v).trim();
+      }
+    }
+    for (const f of spec.required) {
+      const v = src[f];
+      if (v == null || v === '' || (spec.numbers.includes(f) && !(Number(v) > 0))) {
+        throw err(`«${FIELD_LABELS[f] || f}» را کامل وارد کنید.`);
+      }
+    }
+    if (name === 'products' && !(src.images || []).length) {
+      throw err('برای محصول حداقل یک تصویر لازم است (مثل img/p-cateye.jpg).');
+    }
+    if (name === 'products' && !content().categories.some((c) => c.slug === src.category)) {
+      throw err('دسته‌ای با این نشانی وجود ندارد.');
+    }
+    if (name === 'reviews' && !content().products.some((pr) => pr.slug === src.productSlug)) {
+      throw err('محصولی با این نشانی وجود ندارد.');
+    }
+    if (spec.slugFrom) {
+      let slug = String(src.slug || '').trim();
+      if (!slug) slug = slugify(src[spec.slugFrom] || name);
+      const clash = (list || []).some((x) => x.slug === slug && (!existing || x.slug !== existing.slug));
+      if (clash) throw err('این نشانی صفحه قبلاً استفاده شده است. یک نشانی دیگر بگذارید.');
+      src.slug = slug;
+      src.id = slug;
+    } else {
+      src.id = (existing && existing.id) || `${spec.prefix}-${Date.now().toString(36)}`;
+    }
+    if (name === 'posts' && !src.publishedAt) src.publishedAt = new Date().toISOString();
+    return src;
+  }
+
+  function normalizeSettings(input) {
+    const cur = content().settings;
+    const next = { ...cur };
+    const text = ['brandName', 'brandNameFa', 'tagline', 'phone', 'phoneHref', 'email', 'address', 'hours', 'instagram', 'telegram', 'whatsapp'];
+    for (const f of text) if (f in input) next[f] = String(input[f] == null ? '' : input[f]).trim();
+    for (const f of ['brandNameFa', 'phone', 'address']) {
+      if (!next[f]) throw err(`«${FIELD_LABELS[f] || f}» را وارد کنید.`);
+    }
+    if (next.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(next.email)) throw err('ایمیل معتبر نیست.');
+    return next;
+  }
+
   const session = () => read(K.user, null);
   const token = () => localStorage.getItem(K.token) || '';
   const isAdmin = () => (session() || {}).role === 'admin';
@@ -169,7 +354,7 @@
   };
 
   const slugify = (s) => String(s).toLowerCase().replace(/\s+/g, '-');
-  const categoryName = (slug) => (DATA.categories.find((c) => c.slug === slug) || {}).name || slug;
+  const categoryName = (slug) => (content().categories.find((c) => c.slug === slug) || {}).name || slug;
 
   function sortProducts(list, sort) {
     const arr = [...list];
@@ -190,15 +375,15 @@
   }
 
   function productsWithId() {
-    return DATA.products.map((p) => ({ ...p, id: p.slug, categoryName: categoryName(p.category) }));
+    return content().products.map((p) => ({ ...p, id: p.slug, categoryName: categoryName(p.category) }));
   }
 
   function categoriesWithCount() {
-    const counts = DATA.products.reduce((acc, p) => {
+    const counts = content().products.reduce((acc, p) => {
       acc[p.category] = (acc[p.category] || 0) + 1;
       return acc;
     }, {});
-    return DATA.categories
+    return content().categories
       .slice()
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((c) => ({ ...c, id: c.slug, count: counts[c.slug] || 0, href: `shop.html?category=${encodeURIComponent(c.slug)}` }));
@@ -220,10 +405,10 @@
       orders: all.length,
       openOrders: all.filter((o) => ['pending', 'paid', 'processing'].includes(o.status)).length,
       itemsSold,
-      products: DATA.products.length,
+      products: content().products.length,
       customers: users().filter((u) => u.role === 'customer').length,
       messages: messages().length,
-      reviews: DATA.reviews.length,
+      reviews: content().reviews.length,
       averageOrder: all.length ? Math.round(revenue / all.length) : 0,
       recentOrders: all.slice(0, 5),
     };
@@ -238,7 +423,7 @@
     if (!String(customer.city || '').trim()) throw err('شهر لازم است.');
     if (!String(customer.address || '').trim()) throw err('نشانی لازم است.');
 
-    const catalog = DATA.products;
+    const catalog = content().products;
     const normalized = items.map((item) => {
       const p = catalog.find((x) => x.slug === item.slug);
       if (!p) throw err('یکی از محصولات سبد موجود نیست.');
@@ -293,19 +478,19 @@
     const p = `/${seg.join('/')}`;
 
     // ---- catalogue ----
-    if (p === '/health') return { ok: true, mode: 'static-demo', products: DATA.products.length };
+    if (p === '/health') return { ok: true, mode: 'static-demo', products: content().products.length };
 
     if (p === '/home') {
       return {
         categories: categoriesWithCount(),
         bestsellers: sortProducts(productsWithId().filter((x) => x.bestseller), 'popular').slice(0, 4),
         products: sortProducts(productsWithId(), 'popular'),
-        branches: DATA.branches,
-        posts: DATA.posts,
+        branches: content().branches,
+        posts: content().posts,
         stats: {
-          products: DATA.products.length,
-          reviews: DATA.products.reduce((s, x) => s + x.reviewCount, 0),
-          branches: DATA.branches.length,
+          products: content().products.length,
+          reviews: content().products.reduce((s, x) => s + x.reviewCount, 0),
+          branches: content().branches.length,
         },
       };
     }
@@ -333,20 +518,21 @@
       if (!product) throw err('محصول پیدا نشد.', 404);
       return {
         product,
-        reviews: DATA.reviews.filter((r) => r.productSlug === product.slug),
+        reviews: content().reviews.filter((r) => r.productSlug === product.slug),
         related: productsWithId().filter((x) => x.category === product.category && x.slug !== product.slug).slice(0, 4),
       };
     }
 
-    if (p === '/branches') return DATA.branches;
-    if (p === '/posts') return DATA.posts;
+    if (p === '/settings') return content().settings;
+    if (p === '/branches') return content().branches;
+    if (p === '/posts') return content().posts;
     if (seg[0] === 'posts' && seg[1]) {
-      const post = DATA.posts.find((x) => x.slug === seg[1]);
+      const post = content().posts.find((x) => x.slug === seg[1]);
       if (!post) throw err('مقاله پیدا نشد.', 404);
       return post;
     }
     if (p === '/reviews') {
-      return query.product ? DATA.reviews.filter((r) => r.productSlug === query.product) : DATA.reviews;
+      return query.product ? content().reviews.filter((r) => r.productSlug === query.product) : content().reviews;
     }
 
     if (p === '/newsletter' && method === 'POST') {
@@ -446,26 +632,83 @@
         const all = orders();
         return query.status ? all.filter((o) => o.status === query.status) : all;
       }
-      if (seg[1] === 'orders' && seg[2] && method === 'PATCH') {
+      if (seg[1] === 'orders' && seg[2]) {
         const all = orders();
-        const order = all.find((o) => o.id === seg[2] || o.orderNumber === seg[2]);
-        if (!order) throw err('سفارش پیدا نشد.', 404);
-        const allowed = ['pending', 'paid', 'processing', 'shipped', 'delivered', 'canceled'];
-        if (!allowed.includes(body.status)) throw err('وضعیت نامعتبر است.');
-        order.status = body.status;
-        write(K.orders, all);
-        return order;
-      }
-      if (p === '/admin/products') return productsWithId();
-      if (seg[1] === 'products' && seg[2] && method === 'PATCH') {
-        const product = DATA.products.find((x) => x.slug === seg[2]);
-        if (!product) throw err('محصول پیدا نشد.', 404);
-        if (body.price != null) product.price = Number(body.price);
-        if (body.stock != null) product.stock = Number(body.stock);
-        return productsWithId().find((x) => x.slug === seg[2]);
+        const i = all.findIndex((o) => o.id === seg[2] || o.orderNumber === seg[2]);
+        if (i < 0) throw err('سفارش پیدا نشد.', 404);
+        if (method === 'PATCH') {
+          const allowed = ['pending', 'paid', 'processing', 'shipped', 'delivered', 'canceled'];
+          if (!allowed.includes(body.status)) throw err('وضعیت نامعتبر است.');
+          all[i].status = body.status;
+          write(K.orders, all);
+          return all[i];
+        }
+        if (method === 'DELETE') {
+          all.splice(i, 1);
+          write(K.orders, all);
+          return { ok: true };
+        }
       }
       if (p === '/admin/messages') return messages();
+      if (seg[1] === 'messages' && seg[2]) {
+        const all = messages();
+        const i = all.findIndex((m) => m.id === seg[2]);
+        if (i < 0) throw err('پیام پیدا نشد.', 404);
+        if (method === 'PATCH') {
+          all[i].handled = body.handled !== false;
+          write(K.messages, all);
+          return all[i];
+        }
+        if (method === 'DELETE') {
+          all.splice(i, 1);
+          write(K.messages, all);
+          return { ok: true };
+        }
+      }
       if (p === '/admin/customers') return users().filter((u) => u.role === 'customer').map(publicUser);
+      if (p === '/admin/settings') {
+        if (method === 'GET') return content().settings;
+        if (method === 'PATCH' || method === 'PUT') {
+          const next = normalizeSettings(body);
+          saveContent({ settings: Object.assign({}, content().settings, next) });
+          return content().settings;
+        }
+      }
+      if (seg[1] && COLLECTIONS[seg[1]]) {
+        const name = seg[1];
+        const spec = COLLECTIONS[name];
+        const list = content()[name];
+        if (!seg[2]) {
+          if (method === 'GET') return name === 'products' ? productsWithId() : withIds(list, spec.prefix);
+          if (method === 'POST') {
+            const item = normalizeItem(name, body, null, list);
+            saveContent({ [name]: [item, ...list] });
+            return item;
+          }
+          throw err('این متد برای این مسیر پشتیبانی نمی‌شود.', 405);
+        }
+        const id = decodeURIComponent(seg[2]);
+        const withId = withIds(list, spec.prefix);
+        const found = withId.find((x) => x.id === id || x.slug === id);
+        if (!found) throw err(`${spec.label} پیدا نشد.`, 404);
+        if (method === 'PATCH' || method === 'PUT') {
+          const item = normalizeItem(name, body, found, list);
+          const next = withId.map((x) => (x.id === found.id ? item : x));
+          saveContent({ [name]: next });
+          return item;
+        }
+        if (method === 'DELETE') {
+          if (name === 'categories' && content().products.some((pr) => pr.category === found.slug)) {
+            throw err('این دسته هنوز محصول دارد. اول محصول‌هایش را جابه‌جا یا حذف کنید.');
+          }
+          const next = withId.filter((x) => x.id !== found.id);
+          saveContent({ [name]: next });
+          if (name === 'products') {
+            saveContent({ reviews: content().reviews.filter((r) => r.productSlug !== found.slug) });
+          }
+          return { ok: true };
+        }
+      }
       throw err('این مسیر در API وجود ندارد.', 404);
     }
 
@@ -516,8 +759,13 @@
     token,
     session,
     isAdmin,
+    settings: () => content().settings,
+    collections: COLLECTIONS,
+    fieldLabels: FIELD_LABELS,
+    applyContent: saveContent,
+    content,
     resetDemo() {
-      [K.orders, K.users, K.messages, K.seeded, K.token, K.user].forEach((k) => localStorage.removeItem(k));
+      [K.orders, K.users, K.messages, K.seeded, K.token, K.user, K.content].forEach((k) => localStorage.removeItem(k));
       bootstrap();
     },
     stats,

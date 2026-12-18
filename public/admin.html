@@ -20,7 +20,7 @@
           <div>
             <nav class="breadcrumb"><a href="index.html">صفحه اصلی</a><span>/</span><span>پنل مدیریت</span></nav>
             <h1>پنل مدیریت نورای</h1>
-            <p id="admin-subtitle">سفارش‌ها، پیام‌ها و محصولات فروشگاه</p>
+            <p id="admin-subtitle">محصول‌ها، سفارش‌ها و تنظیمات فروشگاه را از همین‌جا مدیریت کنید.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-light btn-sm" href="index.html">دیدن سایت</a>
@@ -30,20 +30,20 @@
       </div>
     </section>
 
-    <section class="container">
+    <div class="container">
       <!-- login gate -->
       <div class="auth-wrap hidden" id="admin-gate" style="grid-template-columns:1fr;max-width:520px;margin:0 auto">
         <div class="auth-card">
           <h2>ورود مدیر</h2>
-          <p>برای دیدن سفارش‌ها و پیام‌های ثبت‌شده وارد شوید.</p>
+          <p>برای مدیریت محصول‌ها، سفارش‌ها و تنظیمات سایت وارد شوید.</p>
           <form id="admin-login-form" class="form-grid">
             <div class="field full">
               <label for="admin-email">ایمیل مدیر</label>
-              <input id="admin-email" name="email" type="email" required placeholder="admin@nooray.ir">
+              <input id="admin-email" name="email" type="email" required placeholder="admin@nooray.ir" autocomplete="email">
             </div>
             <div class="field full">
               <label for="admin-password">رمز عبور</label>
-              <input id="admin-password" name="password" type="password" required placeholder="••••••••">
+              <input id="admin-password" name="password" type="password" required placeholder="••••••••" autocomplete="current-password">
             </div>
             <div class="field full">
               <button class="btn btn-dark btn-block" type="submit">ورود به پنل</button>
@@ -57,72 +57,15 @@
       </div>
 
       <!-- dashboard -->
-      <div class="admin-shell hidden" id="admin-dashboard">
-        <div class="admin-stats" id="admin-stats"></div>
-
-        <div class="admin-grid">
-          <div class="card-box">
-            <div class="admin-toolbar">
-              <h2>سفارش‌های ثبت‌شده</h2>
-              <div style="display:flex;gap:10px;align-items:center">
-                <select class="select" id="order-filter" aria-label="فیلتر وضعیت">
-                  <option value="">همه وضعیت‌ها</option>
-                  <option value="pending">در انتظار پرداخت</option>
-                  <option value="paid">پرداخت شده</option>
-                  <option value="processing">در حال آماده‌سازی</option>
-                  <option value="shipped">ارسال شده</option>
-                  <option value="delivered">تحویل شده</option>
-                  <option value="canceled">لغو شده</option>
-                </select>
-                <button class="btn btn-light btn-sm" id="refresh-orders">به‌روزرسانی</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table class="data" id="orders-table">
-                <thead>
-                  <tr>
-                    <th>شماره سفارش</th><th>مشتری</th><th>موبایل</th><th>شهر</th>
-                    <th>اقلام</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card-box">
-            <div class="admin-toolbar"><h2>پیام‌ها و خبرنامه</h2></div>
-            <div class="table-wrap">
-              <table class="data" id="messages-table">
-                <thead><tr><th>نوع</th><th>فرستنده</th><th>متن</th><th>تاریخ</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card-box">
-            <div class="admin-toolbar"><h2>محصولات</h2><span class="pill-note" id="products-note"></span></div>
-            <div class="table-wrap">
-              <table class="data" id="products-table">
-                <thead><tr><th>نام</th><th>دسته</th><th>قیمت</th><th>امتیاز</th><th>موجودی</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card-box">
-            <div class="admin-toolbar"><h2>مشتریان</h2></div>
-            <div class="table-wrap">
-              <table class="data" id="customers-table">
-                <thead><tr><th>نام</th><th>ایمیل</th><th>موبایل</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+      <div class="admin-layout hidden" id="admin-dashboard">
+        <aside class="admin-side" id="admin-nav" aria-label="بخش‌های پنل"></aside>
+        <div class="admin-main" id="admin-main"></div>
       </div>
-    </section>
+    </div>
   </main>
+
+  <div class="modal-backdrop" id="modal-backdrop"><div class="modal hidden" id="modal"></div></div>
+  <div class="modal-backdrop" id="confirm-backdrop"><div class="confirm-box hidden" id="confirm-box"></div></div>
 
   <div id="site-footer"></div>
 
