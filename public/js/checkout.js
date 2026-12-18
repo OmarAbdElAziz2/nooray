@@ -44,15 +44,15 @@
               <img src="${i.image}" alt="" style="width:38px;height:38px;border-radius:9px;object-fit:cover">
               ${i.name} × ${N.fa(i.qty)}
             </span>
-            <span>${N.toman(i.price * i.qty)}</span>
+            <span>${N.sar(i.price * i.qty)}</span>
           </div>`
         )
         .join('')}
       <div class="summary-row" style="border-top:1px dashed var(--line);margin-top:6px;padding-top:12px">
-        <span>إجمالي المنتجات</span><span>${N.toman(subtotal)}</span>
+        <span>إجمالي المنتجات</span><span>${N.sar(subtotal)}</span>
       </div>
-      <div class="summary-row"><span>التوصيل</span><span>${ship ? N.toman(ship) : 'مجاني'}</span></div>
-      <div class="summary-row total"><span>المبلغ المستحق</span><span>${N.toman(subtotal + ship)}</span></div>`;
+      <div class="summary-row"><span>التوصيل</span><span>${ship ? N.sar(ship) : 'مجاني'}</span></div>
+      <div class="summary-row total"><span>المبلغ المستحق</span><span>${N.sar(subtotal + ship)}</span></div>`;
   }
 
   document.querySelectorAll('#ship-row .radio-card, #pay-row .radio-card').forEach((card) => {
@@ -97,7 +97,7 @@
       $('#checkout-layout').classList.add('hidden');
       $('#order-success').classList.remove('hidden');
       $('#success-number').textContent = order.orderNumber;
-      $('#success-total').innerHTML = N.toman(order.total);
+      $('#success-total').innerHTML = N.sar(order.total);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       N.toast('تم تسجيل الطلب بنجاح', 'ok');
     } catch (err) {

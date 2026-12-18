@@ -19,7 +19,7 @@
           <img src="${i.image}" alt="${i.name}">
           <div>
             <b>${i.name}</b>
-            <span>${N.toman(i.price)}</span>
+            <span>${N.sar(i.price)}</span>
             <div class="qty" data-slug="${i.slug}">
               <button data-act="minus" aria-label="إنقاص">−</button>
               <span>${N.fa(i.qty)}</span>
@@ -27,7 +27,7 @@
             </div>
           </div>
           <div style="text-align:left">
-            <div class="price">${N.toman(i.price * i.qty)}</div>
+            <div class="price">${N.sar(i.price * i.qty)}</div>
             <button class="remove-btn" data-remove="${i.slug}">حذف</button>
           </div>
         </div>`
@@ -39,10 +39,10 @@
 
     $('#cart-summary').innerHTML = `
       <h3>خلاصه طلب</h3>
-      <div class="summary-row"><span>إجمالي المنتجات (${N.fa(items.length)} موديل)</span><span>${N.toman(subtotal)}</span></div>
-      <div class="summary-row"><span>رسوم التوصيل</span><span>${ship ? N.toman(ship) : 'مجاني'}</span></div>
-      <div class="summary-row total"><span>المبلغ المستحق</span><span>${N.toman(subtotal + ship)}</span></div>
-      ${ship ? `<p class="muted" style="font-size:12px;margin-top:8px">أضف ${N.toman(N.cart.FREE_SHIPPING - subtotal)} ليصبح التوصيل مجانيًا.</p>` : '<p class="muted" style="font-size:12px;margin-top:8px">توصيل هذا الطلب مجاني.</p>'}
+      <div class="summary-row"><span>إجمالي المنتجات (${N.fa(items.length)} موديل)</span><span>${N.sar(subtotal)}</span></div>
+      <div class="summary-row"><span>رسوم التوصيل</span><span>${ship ? N.sar(ship) : 'مجاني'}</span></div>
+      <div class="summary-row total"><span>المبلغ المستحق</span><span>${N.sar(subtotal + ship)}</span></div>
+      ${ship ? `<p class="muted" style="font-size:12px;margin-top:8px">أضف ${N.sar(N.cart.FREE_SHIPPING - subtotal)} ليصبح التوصيل مجانيًا.</p>` : '<p class="muted" style="font-size:12px;margin-top:8px">توصيل هذا الطلب مجاني.</p>'}
       <a class="btn btn-dark btn-block mt-2" href="checkout.html">متابعة وإتمام الطلب</a>
       <a class="btn btn-light btn-block mt-2" href="shop.html">إضافة منتج آخر</a>
       <div class="mt-3" style="font-size:12px;color:var(--muted);line-height:2">

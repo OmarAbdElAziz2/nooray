@@ -1,7 +1,7 @@
-# NOORAY — نورای
+# NOORAY — نوراي
 
-A Persian (RTL) sunglasses store. Warm cream and saffron palette, rounded cards, real product
-photography, prices in Toman. Built as a complete storefront: catalogue, filters, product pages,
+An Arabic (RTL) sunglasses store for the Saudi market. Warm cream and saffron palette, rounded cards, real product
+photography, prices in SAR. Built as a complete storefront: catalogue, filters, product pages,
 cart, checkout, customer account, and an admin dashboard behind a login.
 
 The demo runs two ways from the same code:
@@ -34,7 +34,7 @@ The admin dashboard lives at `admin.html`. It is a full control panel, not just 
 | مقالات مجله | Create / edit / delete journal posts |
 | پیام‌ها | Newsletter and contact messages, mark handled, delete |
 | مشتریان | Registered customers |
-| تنظیمات سایت | Shop name (Persian + Latin), tagline, phone, email, address, hours, social links |
+| تنظیمات سایت | Shop name (Arabic + Latin), tagline, phone, email, address, hours, social links |
 
 Every write is validated (required fields, numbers, unique slugs, existing category/product),
 deleting asks for confirmation first, and the panel re-reads the list after each change. Settings
@@ -57,10 +57,10 @@ immediately.
 
 ## Seeded content
 
-16 sunglasses (men, women, sport, kids, optical), 5 categories, 4 store branches (Tehran ×2,
-Mashhad, Shiraz), 3 magazine posts, 12 product reviews, 2 accounts and 3 sample orders.
-Prices are in Toman, ratings and review counts are per product, branch addresses and phone numbers
-are in local format.
+16 sunglasses (men, women, sport, kids, optical), 5 categories, 4 store branches (Riyadh ×2,
+Jeddah, Dammam), 3 magazine posts, 12 product reviews, 2 accounts and 3 sample orders.
+Prices are in SAR (ر.س), ratings and review counts are per product, branch addresses and phone numbers
+are in Saudi format.
 
 ## Run it
 
@@ -155,7 +155,7 @@ server/
   routes/             catalog, auth, orders, admin
   middleware/auth.js  JWT sign/verify, requireAuth, requireAdmin
 public/
-  *.html              pages (RTL, Persian)
+  *.html              pages (RTL, Arabic)
   css/style.css       the whole design system
   js/config.js        API_BASE + API_SLUG (one constant to go live)
   js/store.js         data layer: live API first, seeded data as fallback

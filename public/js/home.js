@@ -102,7 +102,7 @@
         $('#hero-float-img').src = hero.images[0];
         $('#hero-float-img').alt = hero.name;
         $('#hero-float-name').textContent = hero.name;
-        $('#hero-float-price').innerHTML = N.toman(hero.price);
+        $('#hero-float-price').innerHTML = N.sar(hero.price);
       }
 
       renderCategories(data.categories);

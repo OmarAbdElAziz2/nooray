@@ -26,7 +26,7 @@
 
     const images = p.images && p.images.length ? p.images : ['img/p-cateye.jpg'];
     const was = p.oldPrice && p.oldPrice > p.price
-      ? `<span class="was">${N.toman(p.oldPrice)}</span>
+      ? `<span class="was">${N.sar(p.oldPrice)}</span>
          <span class="off">${N.fa(Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100))}٪ خصم</span>`
       : '';
 
@@ -51,7 +51,7 @@
           <span>${N.fa(p.rating.toFixed(1))} من ۵ · ${N.fa(p.reviewCount)} تقييم مسجّل</span>
         </div>
         <div class="pdp-price">
-          <span class="now">${N.toman(p.price)}</span>
+          <span class="now">${N.sar(p.price)}</span>
           ${was}
         </div>
         <div class="option-row">

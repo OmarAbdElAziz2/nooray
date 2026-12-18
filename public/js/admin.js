@@ -13,7 +13,7 @@
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
   const esc = (v) =>
     String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const toman = (n) => `${N.fmtNum(n)} ر.س`;
+  const sar = (n) => `${N.fmtNum(n)} ر.س`;
   const fa = (n) => N.fa(n);
 
   const STATUS = {
@@ -98,7 +98,7 @@
       columns: [
         { label: 'الاسم', cell: (p) => `<b>${esc(p.name)}</b><div class="muted" style="font-size:11.5px">${esc(p.tagline || '')}</div>` },
         { label: 'التصنيف', cell: (p) => esc((state.data.categories || []).find((c) => c.slug === p.category)?.name || p.category) },
-        { label: 'السعر', cell: (p) => toman(p.price) },
+        { label: 'السعر', cell: (p) => sar(p.price) },
         { label: 'المخزون', cell: (p) => fa(p.stock == null ? 0 : p.stock) },
         { label: 'الحالة', cell: (p) => `${p.bestseller ? '<span class="tag-mini on">الأكثر مبيعًا</span> ' : ''}${p.isNew ? '<span class="tag-mini">جديد</span>' : ''}` },
       ],
@@ -217,10 +217,10 @@
   function statCards() {
     const s = state.data.stats || {};
     const cards = [
-      ['إجمالي الإيرادات', toman(s.revenue || 0)],
+      ['إجمالي الإيرادات', sar(s.revenue || 0)],
       ['الطلبات', `${fa(s.orders || 0)} طلب`],
       ['الطلبات المفتوحة', `${fa(s.openOrders || 0)} طلب`],
-      ['متوسط الطلب', toman(s.averageOrder || 0)],
+      ['متوسط الطلب', sar(s.averageOrder || 0)],
       ['المنتجات المبيعة', `${fa(s.itemsSold || 0)} قطعة`],
       ['المنتجات', `${fa(s.products || 0)} موديل`],
       ['العملاء', `${fa(s.customers || 0)} عميل`],
@@ -249,7 +249,7 @@
           [
             { label: 'الرقم', cell: (o) => `<b>${esc(o.orderNumber)}</b>` },
             { label: 'العميل', cell: (o) => esc(o.customer?.name || '') },
-            { label: 'المبلغ', cell: (o) => toman(o.total) },
+            { label: 'المبلغ', cell: (o) => sar(o.total) },
             { label: 'التاريخ', cell: (o) => fmtDate(o.createdAt) },
             { label: 'الحالة', cell: (o) => `<span class="tag-mini ${o.status === 'delivered' ? 'on' : ''}">${STATUS[o.status] || o.status}</span>` },
           ],
@@ -264,7 +264,7 @@
           [
             { label: 'المنتج', cell: (p) => `<b>${esc(p.name)}</b>` },
             { label: 'المخزون', cell: (p) => `${fa(p.stock)} عدد` },
-            { label: 'السعر', cell: (p) => toman(p.price) },
+            { label: 'السعر', cell: (p) => sar(p.price) },
           ],
           low,
           'كل الموديلات لديها مخزون كافٍ.',
@@ -281,7 +281,7 @@
         <td><span style="direction:ltr;display:inline-block">${esc(o.customer?.phone || '')}</span></td>
         <td>${esc(o.customer?.city || '')}</td>
         <td>${fa((o.items || []).reduce((s, i) => s + i.qty, 0))} کالا</td>
-        <td>${toman(o.total)}</td>
+        <td>${sar(o.total)}</td>
         <td>${fmtDate(o.createdAt)}</td>
         <td>
           <select class="status-select" data-order="${esc(o.id || o.orderNumber)}">

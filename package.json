@@ -2,7 +2,7 @@
   "name": "nooray-store",
   "version": "1.0.0",
   "private": true,
-  "description": "NOORAY - Persian sunglasses store. Express + MongoDB + vanilla RTL frontend.",
+  "description": "NOORAY - Arabic sunglasses store (Riyadh). Express + MongoDB + vanilla RTL frontend.",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",

@@ -62,7 +62,7 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
   home.cssLoaded.includes('251, 245, 230') ? pass('stylesheet loaded from subpath') : fail('css path', home.cssLoaded);
   home.heroImg > 0 ? pass('hero photograph loads', `${home.heroImg}px`) : fail('hero image broken');
 
-  // ---- footer credit + Persian typography ----
+  // ---- footer credit + Arabic typography ----
   const credit = await page.evaluate(() => {
     const a = document.querySelector('.footer-credit a');
     const hero = document.querySelector('.hero h1');
@@ -81,10 +81,10 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
     ? pass('footer credit links to GitHub', credit.text)
     : fail('footer credit', JSON.stringify(credit));
   credit.heroSpacing === 'normal' && credit.brandsSpacing === 'normal'
-    ? pass('no letter-spacing on Persian headings', `${credit.heroSpacing}/${credit.brandsSpacing}`)
+    ? pass('no letter-spacing on Arabic headings', `${credit.heroSpacing}/${credit.brandsSpacing}`)
     : fail('letter-spacing on Arabic script', JSON.stringify(credit));
   const lh = parseFloat(credit.bodyLine) / parseFloat(credit.bodySize);
-  lh >= 1.7 ? pass('Persian line-height has descender room', lh.toFixed(2)) : fail('line-height', String(lh));
+  lh >= 1.7 ? pass('Arabic line-height has descender room', lh.toFixed(2)) : fail('line-height', String(lh));
   credit.overflow <= 0 ? pass('no horizontal overflow on home') : fail('home overflows', String(credit.overflow));
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 600) {

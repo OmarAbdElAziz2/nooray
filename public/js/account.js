@@ -64,7 +64,7 @@
             </div>
             <div class="order-items">
               ${o.items.map((i) => `<img src="${i.image}" alt="${i.name}" title="${i.name}">`).join('')}
-              <span class="muted" style="font-size:12.5px;align-self:center">${N.toman(o.total)}</span>
+              <span class="muted" style="font-size:12.5px;align-self:center">${N.sar(o.total)}</span>
             </div>
           </div>`
         )

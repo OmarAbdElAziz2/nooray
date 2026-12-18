@@ -28,7 +28,7 @@
   }
 
   const fmtNum = (n) => nf.format(Math.round(Number(n) || 0));
-  const toman = (n) => `${fmtNum(n)} <small>ر.س</small>`;
+  const sar = (n) => `${fmtNum(n)} <small>ر.س</small>`;
   const fa = (v) => String(v);
 
   const icons = {
@@ -284,7 +284,7 @@
           <img src="${i.image}" alt="${i.name}" loading="lazy">
           <div>
             <b>${i.name}</b>
-            <span>${toman(i.price)}</span>
+            <span>${sar(i.price)}</span>
             <div class="qty" data-slug="${i.slug}">
               <button data-act="minus" aria-label="إنقاص">−</button>
               <span>${fa(i.qty)}</span>
@@ -298,9 +298,9 @@
     const subtotal = cartSubtotal();
     const ship = shippingCost(subtotal);
     foot.innerHTML = `
-      <div class="row"><span>إجمالي المنتجات</span><span>${toman(subtotal)}</span></div>
-      <div class="row"><span>التوصيل</span><span>${ship ? toman(ship) : 'مجاني'}</span></div>
-      <div class="row total"><span>المبلغ المستحق</span><span>${toman(subtotal + ship)}</span></div>
+      <div class="row"><span>إجمالي المنتجات</span><span>${sar(subtotal)}</span></div>
+      <div class="row"><span>التوصيل</span><span>${ship ? sar(ship) : 'مجاني'}</span></div>
+      <div class="row total"><span>المبلغ المستحق</span><span>${sar(subtotal + ship)}</span></div>
       <a class="btn btn-dark btn-block mt-2" href="checkout.html">متابعة والدفع</a>
       <a class="btn btn-light btn-block mt-2" href="cart.html">عرض السلة</a>`;
 
@@ -387,7 +387,7 @@
 
   function productCard(p) {
     const off = p.oldPrice && p.oldPrice > p.price
-      ? `<span class="old-price">${toman(p.oldPrice)}</span>` : '';
+      ? `<span class="old-price">${sar(p.oldPrice)}</span>` : '';
     const badge = p.badge
       ? `<span class="badge ${p.oldPrice ? 'red' : ''}">${p.badge}</span>` : '';
     return `<article class="product-card" data-slug="${p.slug}">
@@ -405,7 +405,7 @@
         <div class="price-row">
           <div>
             ${off}
-            <span class="price">${toman(p.price)}</span>
+            <span class="price">${sar(p.price)}</span>
           </div>
           <button class="add-btn" data-add="${p.slug}" aria-label="إضافة إلى السلة">${icons.plus}</button>
         </div>
@@ -440,7 +440,7 @@
 
   window.Nooray = {
     api, icons, sunMark, sunBadge,
-    fmtNum, toman, fa, starsHTML,
+    fmtNum, sar, fa, starsHTML,
     cart: { items: cartItems, count: cartCount, subtotal: cartSubtotal, add: addToCart, setQty, remove: removeFromCart, clear: clearCart, shippingCost, FREE_SHIPPING, SHIPPING },
     toast, renderHeader, renderFooter, productCard, bindProductGrids,
     token, currentUser, setSession, clearSession, openDrawer, renderDrawer,
