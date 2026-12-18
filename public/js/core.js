@@ -53,13 +53,7 @@
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
   };
 
-  const sunMark = `
-    <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="9.5" fill="#F7C948"/>
-      <g stroke="#221F19" stroke-width="2.6" stroke-linecap="round">
-        <path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M38.1 9.9l-4.2 4.2M14.1 33.9l-4.2 4.2"/>
-      </g>
-    </svg>`;
+  const sunMark = `<img class="logo-mark" src="img/brand/mark.svg" alt="" width="40" height="40" />`;
 
   const sunBadge = `
     <svg viewBox="0 0 64 64" aria-hidden="true">

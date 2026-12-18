@@ -790,3 +790,6 @@ table.data td.num { font-variant-numeric: tabular-nums; }
   .admin-side button span.count { display: none; }
   .modal { padding: 18px; }
 }
+
+/* brand mark */
+.logo-mark{border-radius:9px}
