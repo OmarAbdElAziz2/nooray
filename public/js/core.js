@@ -364,7 +364,7 @@
           </div>
           <div class="footer-bottom">
             <span>© 2026 ${st.brandNameAr} · جميع الحقوق محفوظة.</span>
-            <span class="footer-credit">تصميم وتطوير <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">عمر عبدالعزيز</a></span>
+            <span class="footer-credit">تصميم وتطوير: عمر</span>
           </div>
         </div>
       </footer>`;

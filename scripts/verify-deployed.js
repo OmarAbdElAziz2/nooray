@@ -64,12 +64,12 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
 
   // ---- footer credit + Arabic typography ----
   const credit = await page.evaluate(() => {
-    const a = document.querySelector('.footer-credit a');
+    const el = document.querySelector('.footer-credit');
     const hero = document.querySelector('.hero h1');
     const brands = document.querySelector('.brands-title');
     return {
-      text: a ? a.parentElement.innerText.trim() : '',
-      href: a ? a.href : '',
+      text: el ? el.innerText.trim() : '',
+      anchors: el ? el.querySelectorAll('a').length : -1,
       heroSpacing: hero ? getComputedStyle(hero).letterSpacing : '',
       brandsSpacing: brands ? getComputedStyle(brands).letterSpacing : '',
       bodyLine: getComputedStyle(document.body).lineHeight,
@@ -77,8 +77,8 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
-  credit.text.includes('تصميم وتطوير عمر عبدالعزيز') && credit.href === 'https://github.com/OmarAbdElAziz2'
-    ? pass('footer credit links to GitHub', credit.text)
+  credit.text === 'تصميم وتطوير: عمر' && credit.anchors === 0
+    ? pass('footer credit is plain text, first name only', credit.text)
     : fail('footer credit', JSON.stringify(credit));
   credit.heroSpacing === 'normal' && credit.brandsSpacing === 'normal'
     ? pass('no letter-spacing on Arabic headings', `${credit.heroSpacing}/${credit.brandsSpacing}`)
