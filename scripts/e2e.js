@@ -137,7 +137,7 @@ async function shot(page, name, full = true) {
   await page.type('#f-name', 'مهدی آزمون');
   await page.type('#f-phone', '09121112233');
   await page.type('#f-email', 'mahdi@example.com');
-  await page.select('#f-city', 'تهران');
+  await page.select('#f-city', 'الرياض');
   await page.type('#f-address', 'خیابان آزادی، کوچه ۱۲، پلاک ۴۵، واحد ۲');
   await page.type('#f-postal', '1345678901');
   await shot(page, '07-checkout');
