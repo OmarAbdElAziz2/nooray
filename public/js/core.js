@@ -190,7 +190,7 @@
             ${sunMark}
             <span>
               <span class="logo-word">${settings().brandName}</span>
-              <span class="logo-sub">EYEWEAR · TEHRAN</span>
+              <span class="logo-sub">EYEWEAR · RIYADH</span>
             </span>
           </a>
           <nav class="nav">
@@ -333,7 +333,7 @@
             <div class="footer-about">
               <a class="logo" href="index.html">
                 ${sunMark}
-                <span><span class="logo-word">${st.brandName}</span><span class="logo-sub">EYEWEAR · TEHRAN</span></span>
+                <span><span class="logo-word">${st.brandName}</span><span class="logo-sub">EYEWEAR · RIYADH</span></span>
               </a>
               <p>${st.brandNameAr} تبيع النظارات الشمسية بعدسات UV400 منذ 2019. فرعان في الرياض وفروع في جدة والدمام، مع ضمان الأصالة وإمكانية الاستبدال حتى 7 أيام.</p>
               <div class="socials mt-2">
