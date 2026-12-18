@@ -154,7 +154,7 @@
     host.innerHTML = `
       <div class="topbar">
         <div class="container topbar-inner">
-          <div class="topbar-note">${icons.truck}<span>ارسال رایگان برای سفارش‌های بالای ${fmtNum(FREE_SHIPPING)} تومان</span></div>
+          <div class="topbar-note">${icons.truck}<span class="topbar-long">ارسال رایگان برای سفارش‌های بالای ${fmtNum(FREE_SHIPPING)} تومان</span><span class="topbar-short">ارسال رایگان بالای ۲ میلیون تومان</span></div>
           <div class="topbar-links">
             <a href="tel:02122134567">۰۲۱-۲۲۱۳۴۵۶۷</a>
             <span class="dot"></span>

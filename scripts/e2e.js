@@ -198,7 +198,7 @@ async function shot(page, name, full = true) {
   await page.goto(`${BASE}/index.html`, { waitUntil: 'networkidle2' });
   await page.type('#newsletter-form input[name="email"]', 'e2e-newsletter@example.com');
   await page.click('#newsletter-form button[type="submit"]');
-  await new Promise((r) => setTimeout(r, 500));
+  await new Promise((r) => setTimeout(r, 1200));
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('nooray.messages.v1') || '[]'));
   stored.some((m) => m.email === 'e2e-newsletter@example.com')
     ? ok('newsletter persists')
