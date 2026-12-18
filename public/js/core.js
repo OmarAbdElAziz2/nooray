@@ -370,7 +370,7 @@
           </div>
           <div class="footer-bottom">
             <span>© ۱۴۰۵ ${st.brandNameFa} · تمام حقوق محفوظ است.</span>
-            <span class="footer-credit">تصميم وتطوير <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">Omar Abdelaziz</a></span>
+            <span class="footer-credit">طراحی و توسعه <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">Omar Abdelaziz</a></span>
           </div>
         </div>
       </footer>`;

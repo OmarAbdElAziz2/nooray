@@ -77,7 +77,7 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
-  credit.text.includes('Omar Abdelaziz') && credit.href === 'https://github.com/OmarAbdElAziz2'
+  credit.text.includes('طراحی و توسعه Omar Abdelaziz') && credit.href === 'https://github.com/OmarAbdElAziz2'
     ? pass('footer credit links to GitHub', credit.text)
     : fail('footer credit', JSON.stringify(credit));
   credit.heroSpacing === 'normal' && credit.brandsSpacing === 'normal'
