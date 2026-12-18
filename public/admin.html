@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت | نورای</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7c948">
+  <link rel="preload" href="fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' fill='%23f7c948'/%3E%3Ccircle cx='24' cy='24' r='8' fill='%23221f19'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <div>
+            <nav class="breadcrumb"><a href="index.html">صفحه اصلی</a><span>/</span><span>پنل مدیریت</span></nav>
+            <h1>پنل مدیریت نورای</h1>
+            <p id="admin-subtitle">سفارش‌ها، پیام‌ها و محصولات فروشگاه</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-light btn-sm" href="index.html">دیدن سایت</a>
+            <button class="btn btn-light btn-sm hidden" id="admin-logout">خروج</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <!-- login gate -->
+      <div class="auth-wrap hidden" id="admin-gate" style="grid-template-columns:1fr;max-width:520px;margin:0 auto">
+        <div class="auth-card">
+          <h2>ورود مدیر</h2>
+          <p>برای دیدن سفارش‌ها و پیام‌های ثبت‌شده وارد شوید.</p>
+          <form id="admin-login-form" class="form-grid">
+            <div class="field full">
+              <label for="admin-email">ایمیل مدیر</label>
+              <input id="admin-email" name="email" type="email" required placeholder="admin@nooray.ir">
+            </div>
+            <div class="field full">
+              <label for="admin-password">رمز عبور</label>
+              <input id="admin-password" name="password" type="password" required placeholder="••••••••">
+            </div>
+            <div class="field full">
+              <button class="btn btn-dark btn-block" type="submit">ورود به پنل</button>
+            </div>
+          </form>
+          <div class="demo-box mt-3">
+            <b>حساب مدیر نمایشی</b>
+            <code>admin@nooray.ir</code> / <code>admin1234</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- dashboard -->
+      <div class="admin-shell hidden" id="admin-dashboard">
+        <div class="admin-stats" id="admin-stats"></div>
+
+        <div class="admin-grid">
+          <div class="card-box">
+            <div class="admin-toolbar">
+              <h2>سفارش‌های ثبت‌شده</h2>
+              <div style="display:flex;gap:10px;align-items:center">
+                <select class="select" id="order-filter" aria-label="فیلتر وضعیت">
+                  <option value="">همه وضعیت‌ها</option>
+                  <option value="pending">در انتظار پرداخت</option>
+                  <option value="paid">پرداخت شده</option>
+                  <option value="processing">در حال آماده‌سازی</option>
+                  <option value="shipped">ارسال شده</option>
+                  <option value="delivered">تحویل شده</option>
+                  <option value="canceled">لغو شده</option>
+                </select>
+                <button class="btn btn-light btn-sm" id="refresh-orders">به‌روزرسانی</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data" id="orders-table">
+                <thead>
+                  <tr>
+                    <th>شماره سفارش</th><th>مشتری</th><th>موبایل</th><th>شهر</th>
+                    <th>اقلام</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="admin-toolbar"><h2>پیام‌ها و خبرنامه</h2></div>
+            <div class="table-wrap">
+              <table class="data" id="messages-table">
+                <thead><tr><th>نوع</th><th>فرستنده</th><th>متن</th><th>تاریخ</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="admin-toolbar"><h2>محصولات</h2><span class="pill-note" id="products-note"></span></div>
+            <div class="table-wrap">
+              <table class="data" id="products-table">
+                <thead><tr><th>نام</th><th>دسته</th><th>قیمت</th><th>امتیاز</th><th>موجودی</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="admin-toolbar"><h2>مشتریان</h2></div>
+            <div class="table-wrap">
+              <table class="data" id="customers-table">
+                <thead><tr><th>نام</th><th>ایمیل</th><th>موبایل</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

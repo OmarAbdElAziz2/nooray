@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فروشگاه عینک آفتابی | نورای</title>
+  <meta name="description" content="همه عینک‌های آفتابی نورای: مردانه، زنانه، اسپرت، بچگانه و عینک طبی. فیلتر بر اساس دسته و قیمت.">
+  <meta name="theme-color" content="#f7c948">
+  <link rel="preload" href="fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' fill='%23f7c948'/%3E%3Ccircle cx='24' cy='24' r='8' fill='%23221f19'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <div>
+            <nav class="breadcrumb"><a href="index.html">صفحه اصلی</a><span>/</span><span>فروشگاه</span></nav>
+            <h1 id="shop-title">همه عینک‌های آفتابی</h1>
+            <p id="shop-subtitle">لنز UV400، ضمانت اصالت و ارسال رایگان برای سفارش بالای ۲٬۰۰۰٬۰۰۰ تومان</p>
+          </div>
+          <div class="hero-meta-item"><strong id="result-count">۰</strong><span>مدل</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:24px">
+      <div class="container">
+        <div class="filter-bar">
+          <div id="shop-chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+          <div class="filter-spacer">
+            <input class="search-input" data-search id="search-input" type="search" placeholder="جست‌وجوی نام عینک..." aria-label="جست‌وجو">
+            <select class="select" id="shop-sort" aria-label="مرتب‌سازی">
+              <option value="popular">محبوب‌ترین</option>
+              <option value="newest">جدیدترین</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+              <option value="rating">بیشترین امتیاز</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="shop-grid"></div>
+        <div class="empty-state hidden" id="shop-empty">
+          <h3>چیزی پیدا نشد</h3>
+          <p>فیلترها را عوض کنید یا همه عینک‌ها را ببینید.</p>
+          <button class="btn btn-dark mt-2" id="reset-filters">حذف فیلترها</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="newsletter">
+          <div>
+            <h3>دنبال مدل خاصی هستید؟</h3>
+            <p>شماره‌تان را در شعبه بگذارید یا در اینستاگرام پیام بدهید؛ مدل‌های تازه را برایتان می‌فرستیم.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1">
+            <a class="btn btn-dark" href="tel:02122134567">تماس با شعبه مرکزی</a>
+            <a class="btn btn-light" href="index.html#branches">دیدن آدرس شعب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

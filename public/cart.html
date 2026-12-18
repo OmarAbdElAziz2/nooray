@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سبد خرید | نورای</title>
+  <meta name="theme-color" content="#f7c948">
+  <link rel="preload" href="fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' fill='%23f7c948'/%3E%3Ccircle cx='24' cy='24' r='8' fill='%23221f19'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-inner">
+          <div>
+            <nav class="breadcrumb"><a href="index.html">صفحه اصلی</a><span>/</span><span>سبد خرید</span></nav>
+            <h1>سبد خرید</h1>
+            <p>قیمت‌ها نهایی است و مالیات بر ارزش افزوده در آن حساب شده.</p>
+          </div>
+          <a class="btn btn-light btn-sm" href="shop.html">ادامه خرید</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cart-layout" id="cart-layout">
+        <div class="card-box">
+          <h3>کالاهای سبد</h3>
+          <div class="cart-table" id="cart-table"></div>
+        </div>
+        <aside class="card-box" id="cart-summary"></aside>
+      </div>
+      <div class="empty-state hidden" id="cart-empty">
+        <h3>سبد خرید خالی است</h3>
+        <p>یک عینک انتخاب کنید تا اینجا بیاید.</p>
+        <a class="btn btn-dark mt-2" href="shop.html">رفتن به فروشگاه</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

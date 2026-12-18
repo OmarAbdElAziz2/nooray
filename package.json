@@ -1,0 +1,29 @@
+{
+  "name": "nooray-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOORAY - Persian sunglasses store. Express + MongoDB + vanilla RTL frontend.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "seed:fresh": "node server/seed.js --fresh",
+    "smoke": "node scripts/smoke.js",
+    "build:data": "node scripts/build-static-data.js",
+    "e2e": "node scripts/e2e.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.20.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}
