@@ -30,8 +30,8 @@
   const SEED_USERS = [
     {
       id: 'user-demo',
-      name: 'سارا محمدی',
-      email: 'demo@nooray.ir',
+      name: 'سارة محمد',
+      email: 'demo@nooray.sa',
       phone: '09121234567',
       password: 'demo1234',
       role: 'customer',
@@ -39,9 +39,9 @@
     },
     {
       id: 'user-admin',
-      name: 'مدیر نورای',
-      email: 'admin@nooray.ir',
-      phone: '02122134567',
+      name: 'مدير نوراي',
+      email: 'admin@nooray.sa',
+      phone: '0114567890',
       password: 'admin1234',
       role: 'admin',
       createdAt: '2026-01-04T08:00:00.000Z',
@@ -51,20 +51,20 @@
   const SEED_ORDERS = [
     {
       id: 'ord-1042',
-      orderNumber: 'NR-1405-1042',
+      orderNumber: 'NR-1001-1042',
       customer: {
-        name: 'سارا محمدی',
-        phone: '09121234567',
-        email: 'demo@nooray.ir',
-        city: 'تهران',
-        address: 'سعادت‌آباد، بلوار دریا، کوچه صادقی، پلاک ۱۲، واحد ۳',
-        postalCode: '1998745632',
-        note: 'لطفا قبل از ارسال تماس بگیرید.',
+        name: 'سارة محمد',
+        phone: '0551234567',
+        email: 'demo@nooray.sa',
+        city: 'الرياض',
+        address: 'حي الياسمين، شارع أنس بن مالك، مبنى 12، شقة 3',
+        postalCode: '13325',
+        note: 'يرجى الاتصال قبل التوصيل.',
       },
-      items: [{ slug: 'venus-cateye', name: 'عینک آفتابی کت‌آی ونوس', price: 2850000, qty: 1, image: 'img/p-cateye.jpg' }],
-      subtotal: 2850000,
+      items: [{ slug: 'venus-cateye', name: 'نظارة كات آي فينوس', price: 620, qty: 1, image: 'img/p-cateye.jpg' }],
+      subtotal: 620,
       shipping: 0,
-      total: 2850000,
+      total: 620,
       paymentMethod: 'online',
       shippingMethod: 'post',
       status: 'delivered',
@@ -73,23 +73,23 @@
     },
     {
       id: 'ord-1077',
-      orderNumber: 'NR-1405-1077',
+      orderNumber: 'NR-1001-1077',
       customer: {
-        name: 'امیر رضایی',
+        name: 'أمير رضا',
         phone: '09351112233',
         email: 'amir@example.com',
-        city: 'مشهد',
-        address: 'بلوار وکیل‌آباد، نبش صدف، برج آسمان، طبقه ۷',
-        postalCode: '9177654321',
+        city: 'جدة',
+        address: 'شارع التحلية، برج الأندلس، الطابق السابع',
+        postalCode: '23433',
         note: '',
       },
       items: [
-        { slug: 'argo-aviator', name: 'عینک آفتابی خلبانی آرگو', price: 3250000, qty: 1, image: 'img/p-aviator.jpg' },
-        { slug: 'optic-round', name: 'عینک طبی فریم گرد', price: 1650000, qty: 1, image: 'img/p-optical.jpg' },
+        { slug: 'argo-aviator', name: 'نظارة أفياتور أرغو', price: 720, qty: 1, image: 'img/p-aviator.jpg' },
+        { slug: 'optic-round', name: 'نظارة طبية دائرية', price: 480, qty: 1, image: 'img/p-optical.jpg' },
       ],
-      subtotal: 4900000,
+      subtotal: 1200,
       shipping: 0,
-      total: 4900000,
+      total: 1200,
       paymentMethod: 'online',
       shippingMethod: 'post',
       status: 'shipped',
@@ -98,23 +98,23 @@
     },
     {
       id: 'ord-1103',
-      orderNumber: 'NR-1405-1103',
+      orderNumber: 'NR-1001-1103',
       customer: {
-        name: 'نیلوفر کاظمی',
+        name: 'نوف العتيبي',
         phone: '09127778899',
         email: 'niloofar@example.com',
-        city: 'اصفهان',
-        address: 'خیابان چهارباغ بالا، کوچه ۲۳، پلاک ۹',
-        postalCode: '8154673210',
-        note: 'هدیه است، کادو پیچ شود.',
+        city: 'الدمام',
+        address: 'حي الشاطئ، شارع الأمير محمد بن فهد، مبنى 9',
+        postalCode: '32414',
+        note: 'هدية، يرجى التغليف.',
       },
       items: [
-        { slug: 'carmen-round', name: 'عینک آفتابی گرد کارمن', price: 3950000, qty: 1, image: 'img/p-redround.jpg' },
-        { slug: 'mini-sun-kids', name: 'عینک آفتابی کودک مینی‌سان', price: 1450000, qty: 1, image: 'img/p-colorful.jpg' },
+        { slug: 'carmen-round', name: 'نظارة كارمن الدائرية', price: 890, qty: 1, image: 'img/p-redround.jpg' },
+        { slug: 'mini-sun-kids', name: 'نظارة أطفال ميني صن', price: 290, qty: 1, image: 'img/p-colorful.jpg' },
       ],
-      subtotal: 5400000,
+      subtotal: 1180,
       shipping: 0,
-      total: 5400000,
+      total: 1180,
       paymentMethod: 'cod',
       shippingMethod: 'express',
       status: 'pending',
@@ -138,10 +138,10 @@
         {
           id: 'msg-2',
           kind: 'contact',
-          name: 'رضا ک.',
+          name: 'رضا ك.',
           email: 'reza@example.com',
           phone: '09123334455',
-          body: 'سلام، عینک چوبی تورتل موجود است؟ امکان ارسال به کرج هست؟',
+          body: 'السلام عليكم، هل نظارة الخشب متوفرة؟ وهل يوجد توصيل إلى الخبر؟',
           createdAt: '2026-12-15T18:20:00.000Z',
           handled: false,
         },
@@ -184,43 +184,43 @@
 
   /* ---- editable collections: field rules used by the admin panel ---- */
   const FIELD_LABELS = {
-    slug: 'نشانی صفحه',
+    slug: 'رابط الصفحة',
     name: 'نام',
-    tagline: 'شعار کوتاه',
+    tagline: 'وصف قصير',
     category: 'دسته',
-    price: 'قیمت',
-    oldPrice: 'قیمت پیش از تخفیف',
-    rating: 'امتیاز',
-    reviewCount: 'تعداد نظر',
-    badge: 'برچسب',
-    colors: 'رنگ‌ها',
-    lens: 'لنز',
-    frame: 'فریم',
-    gender: 'مناسب برای',
-    stock: 'موجودی',
-    bestseller: 'پرفروش',
-    isNew: 'جدید',
-    description: 'توضیحات',
-    features: 'ویژگی‌ها',
-    images: 'تصاویر',
-    sortOrder: 'ترتیب نمایش',
-    caption: 'توضیح کوتاه',
-    image: 'تصویر',
-    city: 'شهر',
-    address: 'نشانی',
-    phone: 'تلفن',
-    hours: 'ساعات کاری',
-    mapUrl: 'لینک نقشه',
-    title: 'عنوان',
-    excerpt: 'خلاصه',
-    body: 'متن',
-    tag: 'برچسب',
-    readMinutes: 'زمان مطالعه',
-    featured: 'مقاله اصلی',
-    publishedAt: 'تاریخ انتشار',
-    productSlug: 'محصول',
-    author: 'نام نویسنده',
-    verified: 'خرید تأییدشده',
+    price: 'السعر',
+    oldPrice: 'السعر قبل التخفيض',
+    rating: 'التقييم',
+    reviewCount: 'عدد التقييمات',
+    badge: 'الشارة',
+    colors: 'الألوان',
+    lens: 'العدسة',
+    frame: 'الإطار',
+    gender: 'مناسب لـ',
+    stock: 'المخزون',
+    bestseller: 'الأكثر مبيعًا',
+    isNew: 'جديد',
+    description: 'الوصف',
+    features: 'المزايا',
+    images: 'الصور',
+    sortOrder: 'ترتيب العرض',
+    caption: 'وصف قصير',
+    image: 'الصورة',
+    city: 'المدينة',
+    address: 'العنوان',
+    phone: 'الهاتف',
+    hours: 'ساعات العمل',
+    mapUrl: 'رابط الخريطة',
+    title: 'العنوان',
+    excerpt: 'الملخص',
+    body: 'النص',
+    tag: 'الوسم',
+    readMinutes: 'زمن القراءة',
+    featured: 'المقال الرئيسي',
+    publishedAt: 'تاريخ النشر',
+    productSlug: 'المنتج',
+    author: 'اسم الكاتب',
+    verified: 'شراء موثّق',
   };
 
   const COLLECTIONS = {
@@ -232,11 +232,11 @@
       numbers: ['price', 'oldPrice', 'rating', 'reviewCount', 'stock', 'sortOrder'],
       lists: ['colors', 'features', 'images'],
       booleans: ['bestseller', 'isNew'],
-      defaults: { rating: 4.5, reviewCount: 0, colors: [], features: [], images: [], stock: 0, sortOrder: 99, lens: 'UV400', frame: 'استات', gender: 'یونیسکس', badge: '' },
+      defaults: { rating: 4.5, reviewCount: 0, colors: [], features: [], images: [], stock: 0, sortOrder: 99, lens: 'UV400', frame: 'أسيتات', gender: 'للجنسين', badge: '' },
       slugFrom: 'name',
     },
     categories: {
-      label: 'دسته‌بندی',
+      label: 'التصنيف',
       prefix: 'cat',
       fields: ['slug', 'name', 'caption', 'image', 'sortOrder'],
       required: ['name'],
@@ -254,7 +254,7 @@
       numbers: ['sortOrder'],
       lists: [],
       booleans: [],
-      defaults: { hours: 'شنبه تا پنجشنبه، ۱۰ تا ۲۱', sortOrder: 99, mapUrl: '' },
+      defaults: { hours: 'السبت إلى الخميس، 10 صباحًا حتى 10 مساءً', sortOrder: 99, mapUrl: '' },
     },
     posts: {
       label: 'مقاله',
@@ -264,7 +264,7 @@
       numbers: ['readMinutes'],
       lists: [],
       booleans: ['featured'],
-      defaults: { readMinutes: 4, tag: 'راهنما', image: 'img/blog-flatlay.jpg', author: 'تیم نورای' },
+      defaults: { readMinutes: 4, tag: 'دليل', image: 'img/blog-flatlay.jpg', author: 'فريق نوراي' },
       slugFrom: 'title',
     },
     reviews: {
@@ -286,7 +286,7 @@
 
   function normalizeItem(name, input, existing, list) {
     const spec = COLLECTIONS[name];
-    if (!spec) throw err('این مجموعه در API وجود ندارد.', 404);
+    if (!spec) throw err('هذه المجموعة غير موجودة.', 404);
     const src = existing ? { ...existing } : { ...spec.defaults };
     for (const f of spec.fields) {
       if (!(f in input)) continue;
@@ -294,7 +294,7 @@
       if (spec.numbers.includes(f)) {
         if (v === '' || v === null) { delete src[f]; continue; }
         const n = Number(v);
-        if (Number.isNaN(n)) throw err(`«${FIELD_LABELS[f] || f}» باید عدد باشد.`);
+        if (Number.isNaN(n)) throw err(`«${FIELD_LABELS[f] || f}» يجب أن يكون رقمًا.`);
         src[f] = n;
       } else if (spec.lists.includes(f)) {
         src[f] = toList(v);
@@ -307,23 +307,23 @@
     for (const f of spec.required) {
       const v = src[f];
       if (v == null || v === '' || (spec.numbers.includes(f) && !(Number(v) > 0))) {
-        throw err(`«${FIELD_LABELS[f] || f}» را کامل وارد کنید.`);
+        throw err(`«${FIELD_LABELS[f] || f}» مطلوب.`);
       }
     }
     if (name === 'products' && !(src.images || []).length) {
-      throw err('برای محصول حداقل یک تصویر لازم است (مثل img/p-cateye.jpg).');
+      throw err('المنتج يحتاج صورة واحدة على الأقل (مثل img/p-cateye.jpg).');
     }
     if (name === 'products' && !content().categories.some((c) => c.slug === src.category)) {
-      throw err('دسته‌ای با این نشانی وجود ندارد.');
+      throw err('لا يوجد تصنيف بهذا العنوان.');
     }
     if (name === 'reviews' && !content().products.some((pr) => pr.slug === src.productSlug)) {
-      throw err('محصولی با این نشانی وجود ندارد.');
+      throw err('لا يوجد منتج بهذا العنوان.');
     }
     if (spec.slugFrom) {
       let slug = String(src.slug || '').trim();
       if (!slug) slug = slugify(src[spec.slugFrom] || name);
       const clash = (list || []).some((x) => x.slug === slug && (!existing || x.slug !== existing.slug));
-      if (clash) throw err('این نشانی صفحه قبلاً استفاده شده است. یک نشانی دیگر بگذارید.');
+      if (clash) throw err('هذا العنوان مستخدم من قبل. اختر عنوانًا آخر.');
       src.slug = slug;
       src.id = slug;
     } else {
@@ -336,12 +336,12 @@
   function normalizeSettings(input) {
     const cur = content().settings;
     const next = { ...cur };
-    const text = ['brandName', 'brandNameFa', 'tagline', 'phone', 'phoneHref', 'email', 'address', 'hours', 'instagram', 'telegram', 'whatsapp'];
+    const text = ['brandName', 'brandNameAr', 'tagline', 'phone', 'phoneHref', 'email', 'address', 'hours', 'instagram', 'telegram', 'whatsapp'];
     for (const f of text) if (f in input) next[f] = String(input[f] == null ? '' : input[f]).trim();
-    for (const f of ['brandNameFa', 'phone', 'address']) {
-      if (!next[f]) throw err(`«${FIELD_LABELS[f] || f}» را وارد کنید.`);
+    for (const f of ['brandNameAr', 'phone', 'address']) {
+      if (!next[f]) throw err(`«${FIELD_LABELS[f] || f}» مطلوب.`);
     }
-    if (next.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(next.email)) throw err('ایمیل معتبر نیست.');
+    if (next.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(next.email)) throw err('البريد الإلكتروني غير صحيح.');
     return next;
   }
 
@@ -349,8 +349,8 @@
   const token = () => localStorage.getItem(K.token) || '';
   const isAdmin = () => (session() || {}).role === 'admin';
   const requireAdmin = () => {
-    if (!session()) throw err('ابتدا وارد حساب مدیریت شوید.', 401);
-    if (!isAdmin()) throw err('دسترسی مدیریت لازم است.', 403);
+    if (!session()) throw err('سجّل الدخول بحساب المدير أولًا.', 401);
+    if (!isAdmin()) throw err('هذا الإجراء يحتاج صلاحية مدير.', 403);
   };
 
   const slugify = (s) => String(s).toLowerCase().replace(/\s+/g, '-');
@@ -417,16 +417,16 @@
   function createOrder(body) {
     const customer = (body && body.customer) || {};
     const items = (body && body.items) || [];
-    if (!items.length) throw err('سبد خرید خالی است.');
-    if (!String(customer.name || '').trim()) throw err('نام گیرنده لازم است.');
-    if (!/^0?9\d{9}$/.test(String(customer.phone || '').replace(/\s/g, ''))) throw err('شماره موبایل معتبر نیست.');
-    if (!String(customer.city || '').trim()) throw err('شهر لازم است.');
-    if (!String(customer.address || '').trim()) throw err('نشانی لازم است.');
+    if (!items.length) throw err('سلتك فارغة.');
+    if (!String(customer.name || '').trim()) throw err('اسم المستلم مطلوب.');
+    if (!/^0?5\d{8}$/.test(String(customer.phone || '').replace(/\s/g, ''))) throw err('رقم الجوال غير صحيح.');
+    if (!String(customer.city || '').trim()) throw err('المدينة مطلوبة.');
+    if (!String(customer.address || '').trim()) throw err('العنوان مطلوب.');
 
     const catalog = content().products;
     const normalized = items.map((item) => {
       const p = catalog.find((x) => x.slug === item.slug);
-      if (!p) throw err('یکی از محصولات سبد موجود نیست.');
+      if (!p) throw err('أحد منتجات السلة غير متوفر.');
       return {
         slug: p.slug,
         name: p.name,
@@ -444,7 +444,7 @@
         : DATA.brand.shippingCost;
     const order = {
       id: `ord-${Date.now().toString(36)}`,
-      orderNumber: `NR-1405-${Math.floor(1000 + Math.random() * 9000)}`,
+      orderNumber: `NR-1001-${Math.floor(1000 + Math.random() * 9000)}`,
       customer: {
         name: String(customer.name).trim(),
         phone: String(customer.phone).replace(/\s/g, ''),
@@ -515,7 +515,7 @@
 
     if (seg[0] === 'products' && seg[1]) {
       const product = productsWithId().find((x) => x.slug === seg[1]);
-      if (!product) throw err('محصول پیدا نشد.', 404);
+      if (!product) throw err('المنتج غير موجود.', 404);
       return {
         product,
         reviews: content().reviews.filter((r) => r.productSlug === product.slug),
@@ -528,7 +528,7 @@
     if (p === '/posts') return content().posts;
     if (seg[0] === 'posts' && seg[1]) {
       const post = content().posts.find((x) => x.slug === seg[1]);
-      if (!post) throw err('مقاله پیدا نشد.', 404);
+      if (!post) throw err('المقال غير موجود.', 404);
       return post;
     }
     if (p === '/reviews') {
@@ -537,18 +537,18 @@
 
     if (p === '/newsletter' && method === 'POST') {
       const email = String(body.email || '').trim().toLowerCase();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw err('ایمیل معتبر نیست.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw err('البريد الإلكتروني غير صحيح.');
       const all = messages();
       if (all.some((m) => m.kind === 'newsletter' && m.email === email)) {
-        return { ok: true, message: 'قبلا در خبرنامه ثبت شده‌اید.' };
+        return { ok: true, message: 'بريدك مسجّل في النشرة بالفعل.' };
       }
       all.unshift({ id: `msg-${Date.now()}`, kind: 'newsletter', email, createdAt: new Date().toISOString(), handled: false });
       write(K.messages, all);
-      return { ok: true, message: 'ایمیل شما در خبرنامه ثبت شد.' };
+      return { ok: true, message: 'تم تسجيل بريدك في النشرة.' };
     }
 
     if (p === '/contact' && method === 'POST') {
-      if (!String(body.name || '').trim() || !String(body.body || '').trim()) throw err('نام و متن پیام لازم است.');
+      if (!String(body.name || '').trim() || !String(body.body || '').trim()) throw err('الاسم ونص الرسالة مطلوبان.');
       const all = messages();
       all.unshift({
         id: `msg-${Date.now()}`,
@@ -561,14 +561,14 @@
         handled: false,
       });
       write(K.messages, all);
-      return { ok: true, message: 'پیام شما ثبت شد.' };
+      return { ok: true, message: 'تم تسجيل رسالتك.' };
     }
 
     // ---- auth ----
     if (p === '/auth/login' && method === 'POST') {
       const email = String(body.email || '').trim().toLowerCase();
       const user = users().find((u) => u.email === email && u.password === String(body.password || ''));
-      if (!user) throw err('ایمیل یا رمز عبور درست نیست.', 401);
+      if (!user) throw err('البريد الإلكتروني أو كلمة المرور غير صحيحة.', 401);
       localStorage.setItem(K.token, makeToken(user));
       const safe = publicUser(user);
       localStorage.setItem(K.user, JSON.stringify(safe));
@@ -579,11 +579,11 @@
       const name = String(body.name || '').trim();
       const email = String(body.email || '').trim().toLowerCase();
       const password = String(body.password || '');
-      if (name.length < 3) throw err('نام را کامل وارد کنید.');
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw err('ایمیل معتبر نیست.');
-      if (password.length < 6) throw err('رمز عبور حداقل ۶ کاراکتر باشد.');
+      if (name.length < 3) throw err('أدخل الاسم كاملًا.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw err('البريد الإلكتروني غير صحيح.');
+      if (password.length < 6) throw err('كلمة المرور 6 أحرف على الأقل.');
       const all = users();
-      if (all.some((u) => u.email === email)) throw err('این ایمیل قبلا ثبت شده است.', 409);
+      if (all.some((u) => u.email === email)) throw err('هذا البريد مسجّل من قبل.', 409);
       const user = {
         id: `user-${Date.now().toString(36)}`,
         name,
@@ -602,13 +602,13 @@
     }
 
     if (p === '/auth/me') {
-      if (!session()) throw err('وارد حساب نشده‌اید.', 401);
+      if (!session()) throw err('لم تسجّل الدخول.', 401);
       return { user: session() };
     }
 
     if (p === '/auth/me/orders') {
       const me = session();
-      if (!me) throw err('وارد حساب نشده‌اید.', 401);
+      if (!me) throw err('لم تسجّل الدخول.', 401);
       return orders().filter((o) => o.customer.email === me.email);
     }
 
@@ -620,7 +620,7 @@
 
     if (seg[0] === 'orders' && seg[1] === 'track' && seg[2]) {
       const order = orders().find((o) => o.orderNumber === decodeURIComponent(seg[2]));
-      if (!order) throw err('سفارش پیدا نشد.', 404);
+      if (!order) throw err('الطلب غير موجود.', 404);
       return order;
     }
 
@@ -635,10 +635,10 @@
       if (seg[1] === 'orders' && seg[2]) {
         const all = orders();
         const i = all.findIndex((o) => o.id === seg[2] || o.orderNumber === seg[2]);
-        if (i < 0) throw err('سفارش پیدا نشد.', 404);
+        if (i < 0) throw err('الطلب غير موجود.', 404);
         if (method === 'PATCH') {
           const allowed = ['pending', 'paid', 'processing', 'shipped', 'delivered', 'canceled'];
-          if (!allowed.includes(body.status)) throw err('وضعیت نامعتبر است.');
+          if (!allowed.includes(body.status)) throw err('الحالة غير صحيحة.');
           all[i].status = body.status;
           write(K.orders, all);
           return all[i];
@@ -653,7 +653,7 @@
       if (seg[1] === 'messages' && seg[2]) {
         const all = messages();
         const i = all.findIndex((m) => m.id === seg[2]);
-        if (i < 0) throw err('پیام پیدا نشد.', 404);
+        if (i < 0) throw err('الرسالة غير موجودة.', 404);
         if (method === 'PATCH') {
           all[i].handled = body.handled !== false;
           write(K.messages, all);
@@ -685,12 +685,12 @@
             saveContent({ [name]: [item, ...list] });
             return item;
           }
-          throw err('این متد برای این مسیر پشتیبانی نمی‌شود.', 405);
+          throw err('هذه الطريقة غير مدعومة لهذا المسار.', 405);
         }
         const id = decodeURIComponent(seg[2]);
         const withId = withIds(list, spec.prefix);
         const found = withId.find((x) => x.id === id || x.slug === id);
-        if (!found) throw err(`${spec.label} پیدا نشد.`, 404);
+        if (!found) throw err(`${spec.label} غير موجود.`, 404);
         if (method === 'PATCH' || method === 'PUT') {
           const item = normalizeItem(name, body, found, list);
           const next = withId.map((x) => (x.id === found.id ? item : x));
@@ -699,7 +699,7 @@
         }
         if (method === 'DELETE') {
           if (name === 'categories' && content().products.some((pr) => pr.category === found.slug)) {
-            throw err('این دسته هنوز محصول دارد. اول محصول‌هایش را جابه‌جا یا حذف کنید.');
+            throw err('هذا التصنيف لا يزال يحتوي منتجات. انقل منتجاته أو احذفها أولًا.');
           }
           const next = withId.filter((x) => x.id !== found.id);
           saveContent({ [name]: next });
@@ -709,10 +709,10 @@
           return { ok: true };
         }
       }
-      throw err('این مسیر در API وجود ندارد.', 404);
+      throw err('هذا المسار غير موجود في الواجهة.', 404);
     }
 
-    throw err('این مسیر در API وجود ندارد.', 404);
+    throw err('هذا المسار غير موجود في الواجهة.', 404);
   }
 
   async function liveRequest(path, options = {}) {
@@ -729,7 +729,7 @@
     let data = null;
     try { data = text ? JSON.parse(text) : null; } catch { data = null; }
     if (!res.ok) {
-      const e = new Error((data && data.error) || 'خطای سرور');
+      const e = new Error((data && data.error) || 'خطأ في الخادم');
       e.status = res.status;
       throw e;
     }

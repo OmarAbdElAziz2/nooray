@@ -77,7 +77,7 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
-  credit.text.includes('طراحی و توسعه Omar Abdelaziz') && credit.href === 'https://github.com/OmarAbdElAziz2'
+  credit.text.includes('تصميم وتطوير عمر عبدالعزيز') && credit.href === 'https://github.com/OmarAbdElAziz2'
     ? pass('footer credit links to GitHub', credit.text)
     : fail('footer credit', JSON.stringify(credit));
   credit.heroSpacing === 'normal' && credit.brandsSpacing === 'normal'
@@ -123,11 +123,11 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
   // ---- checkout ----
   await page.goto(`${BASE}/checkout.html`, { waitUntil: 'networkidle2' });
   await page.waitForSelector('#checkout-form');
-  await page.type('#f-name', 'آزمون انتشار');
-  await page.type('#f-phone', '09121234567');
+  await page.type('#f-name', 'اختبار النشر');
+  await page.type('#f-phone', '0551234567');
   await page.type('#f-email', 'deploy-check@example.com');
-  await page.select('#f-city', 'تهران');
-  await page.type('#f-address', 'خیابان آزادی، پلاک ۱۰');
+  await page.select('#f-city', 'الرياض');
+  await page.type('#f-address', 'شارع العليا، مبنى 10');
   await page.click('#submit-order');
   await page.waitForSelector('#order-success:not(.hidden)', { timeout: 15000 });
   const orderNumber = await page.evaluate(() => document.querySelector('#success-number').innerText.trim());
@@ -137,14 +137,14 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
   // ---- admin ----
   await page.goto(`${BASE}/admin.html`, { waitUntil: 'networkidle2' });
   await page.waitForSelector('#admin-login-form');
-  await page.type('#admin-email', 'admin@nooray.ir');
+  await page.type('#admin-email', 'admin@nooray.sa');
   await page.type('#admin-password', 'admin1234');
   await page.click('#admin-login-form button[type="submit"]');
   await page.waitForSelector('#admin-dashboard:not(.hidden)', { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 900));
   const statCount = await page.evaluate(() => document.querySelectorAll('.admin-stats .stat-card').length);
   await page.evaluate(() => {
-    [...document.querySelectorAll('#admin-nav button')].find((b) => b.textContent.includes('سفارش')).click();
+    [...document.querySelectorAll('#admin-nav button')].find((b) => b.textContent.includes('الطلبات')).click();
   });
   await new Promise((r) => setTimeout(r, 500));
   const admin = await page.evaluate(() => ({
@@ -178,22 +178,22 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
     await new Promise((r) => setTimeout(r, 400));
   };
 
-  await openPanel('محصولات');
+  await openPanel('المنتجات');
   const before = await page.evaluate(() => document.querySelectorAll('#admin-main tbody tr').length);
   await page.evaluate(() => document.querySelector('[data-new="products"]').click());
   await page.waitForSelector('#editor-form');
-  await page.type('#fld-name', 'عینک آزمون پنل');
+  await page.type('#fld-name', 'نظارة اختبار اللوحة');
   await page.type('#fld-price', '1750000');
   await page.select('#fld-category', 'men');
   await page.type('#fld-images', 'img/p-aviator.jpg');
   await page.click('#editor-form button[type="submit"]');
   await new Promise((r) => setTimeout(r, 1000));
-  const created = await page.evaluate(() => document.querySelector('#admin-main tbody').innerText.includes('عینک آزمون پنل'));
+  const created = await page.evaluate(() => document.querySelector('#admin-main tbody').innerText.includes('نظارة اختبار اللوحة'));
   const after = await page.evaluate(() => document.querySelectorAll('#admin-main tbody tr').length);
   created && after === before + 1 ? pass('admin creates a product', `${before} → ${after}`) : fail('admin create', `${before} → ${after}`);
 
   await page.evaluate(() => {
-    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('عینک آزمون پنل'));
+    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('نظارة اختبار اللوحة'));
     row.querySelector('[data-edit]').click();
   });
   await page.waitForSelector('#editor-form');
@@ -202,23 +202,23 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
   await page.click('#editor-form button[type="submit"]');
   await new Promise((r) => setTimeout(r, 1000));
   const edited = await page.evaluate(() => {
-    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('عینک آزمون پنل'));
+    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('نظارة اختبار اللوحة'));
     return row ? row.innerText : '';
   });
   edited.includes('۱٬۹۹۰٬۰۰۰') ? pass('admin edits a product') : fail('admin edit', edited.replace(/\n/g, ' | '));
 
   await page.evaluate(() => {
-    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('عینک آزمون پنل'));
+    const row = [...document.querySelectorAll('#admin-main tbody tr')].find((tr) => tr.innerText.includes('نظارة اختبار اللوحة'));
     row.querySelector('[data-del]').click();
   });
   await page.waitForSelector('#confirm-backdrop.open', { timeout: 5000 });
   const confirmText = await page.evaluate(() => document.querySelector('#confirm-box').innerText);
   await page.click('#confirm-yes');
   await new Promise((r) => setTimeout(r, 1000));
-  const deleted = await page.evaluate(() => !document.querySelector('#admin-main tbody').innerText.includes('عینک آزمون پنل'));
+  const deleted = await page.evaluate(() => !document.querySelector('#admin-main tbody').innerText.includes('نظارة اختبار اللوحة'));
   confirmText.includes('حذف') && deleted ? pass('admin deletes after confirmation') : fail('admin delete', confirmText.slice(0, 40));
 
-  await openPanel('تنظیمات');
+  await openPanel('الإعدادات');
   await page.evaluate(() => { document.querySelector('#fld-phone').value = ''; });
   await page.type('#fld-phone', '۰۲۱-۹۱۰۰۲۰۳۰');
   await page.click('#settings-form button[type="submit"]');
@@ -231,7 +231,7 @@ const fail = (n, extra = '') => results.push(`FAIL ${n}${extra ? ' :: ' + extra 
   await page.goto(`${BASE}/login.html`, { waitUntil: 'networkidle2' });
   await page.evaluate(() => { localStorage.removeItem('nooray.user'); localStorage.removeItem('nooray.token'); });
   await page.goto(`${BASE}/login.html`, { waitUntil: 'networkidle2' });
-  await page.type('#login-email', 'demo@nooray.ir');
+  await page.type('#login-email', 'demo@nooray.sa');
   await page.type('#login-password', 'demo1234');
   await page.click('#login-form button[type="submit"]');
   await new Promise((r) => setTimeout(r, 1500));

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>پنل مدیریت | نورای</title>
+  <title>لوحة الإدارة | نوراي</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f7c948">
   <link rel="preload" href="fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,12 +18,12 @@
       <div class="container">
         <div class="page-hero-inner">
           <div>
-            <nav class="breadcrumb"><a href="index.html">صفحه اصلی</a><span>/</span><span>پنل مدیریت</span></nav>
-            <h1>پنل مدیریت نورای</h1>
-            <p id="admin-subtitle">محصول‌ها، سفارش‌ها و تنظیمات فروشگاه را از همین‌جا مدیریت کنید.</p>
+            <nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span>لوحة الإدارة</span></nav>
+            <h1>لوحة إدارة نوراي</h1>
+            <p id="admin-subtitle">أدِر المنتجات والطلبات وإعدادات المتجر من هنا.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-light btn-sm" href="index.html">دیدن سایت</a>
+            <a class="btn btn-light btn-sm" href="index.html">عرض الموقع</a>
             <button class="btn btn-light btn-sm hidden" id="admin-logout">خروج</button>
           </div>
         </div>
@@ -34,31 +34,31 @@
       <!-- login gate -->
       <div class="auth-wrap hidden" id="admin-gate" style="grid-template-columns:1fr;max-width:520px;margin:0 auto">
         <div class="auth-card">
-          <h2>ورود مدیر</h2>
-          <p>برای مدیریت محصول‌ها، سفارش‌ها و تنظیمات سایت وارد شوید.</p>
+          <h2>دخول المدير</h2>
+          <p>سجّل الدخول لإدارة المنتجات والطلبات وإعدادات الموقع.</p>
           <form id="admin-login-form" class="form-grid">
             <div class="field full">
-              <label for="admin-email">ایمیل مدیر</label>
-              <input id="admin-email" name="email" type="email" required placeholder="admin@nooray.ir" autocomplete="email">
+              <label for="admin-email">بريد المدير</label>
+              <input id="admin-email" name="email" type="email" required placeholder="admin@nooray.sa" autocomplete="email">
             </div>
             <div class="field full">
-              <label for="admin-password">رمز عبور</label>
+              <label for="admin-password">كلمة المرور</label>
               <input id="admin-password" name="password" type="password" required placeholder="••••••••" autocomplete="current-password">
             </div>
             <div class="field full">
-              <button class="btn btn-dark btn-block" type="submit">ورود به پنل</button>
+              <button class="btn btn-dark btn-block" type="submit">دخول اللوحة</button>
             </div>
           </form>
           <div class="demo-box mt-3">
-            <b>حساب مدیر نمایشی</b>
-            <code>admin@nooray.ir</code> / <code>admin1234</code>
+            <b>حساب المدير التجريبي</b>
+            <code>admin@nooray.sa</code> / <code>admin1234</code>
           </div>
         </div>
       </div>
 
       <!-- dashboard -->
       <div class="admin-layout hidden" id="admin-dashboard">
-        <aside class="admin-side" id="admin-nav" aria-label="بخش‌های پنل"></aside>
+        <aside class="admin-side" id="admin-nav" aria-label="أقسام اللوحة"></aside>
         <div class="admin-main" id="admin-main"></div>
       </div>
     </div>

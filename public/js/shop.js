@@ -14,10 +14,10 @@
 
   const titleFor = (categories) => {
     const cat = categories.find((c) => c.slug === state.category);
-    $('#shop-title').textContent = cat ? cat.name : 'همه عینک‌های آفتابی';
+    $('#shop-title').textContent = cat ? cat.name : 'كل النظارات الشمسية';
     $('#shop-subtitle').textContent = cat
-      ? `${cat.caption} · ${N.fa(cat.count)} مدل آماده ارسال`
-      : 'لنز UV400، ضمانت اصالت و ارسال رایگان برای سفارش بالای ۲٬۰۰۰٬۰۰۰ تومان';
+      ? `${cat.caption} · ${N.fa(cat.count)} موديل جاهز للشحن`
+      : 'عدسات UV400، ضمان أصالة وتوصيل مجاني للطلبات فوق 300 ر.س';
   };
 
   function syncUrl() {
@@ -42,7 +42,7 @@
   }
 
   function renderChips(categories) {
-    const chips = [{ slug: 'all', name: 'همه' }, ...categories];
+    const chips = [{ slug: 'all', name: 'الكل' }, ...categories];
     $('#shop-chips').innerHTML = chips
       .map(
         (c) => `<button class="chip ${state.category === c.slug ? 'active' : ''}" data-cat="${c.slug}">

@@ -5,22 +5,22 @@
   const USER_KEY = 'nooray.user';
   const CART_KEY = 'nooray.cart';
 
-  const nf = new Intl.NumberFormat('fa-IR');
+  const nf = new Intl.NumberFormat('en-US');
 
   /* Site settings come from the admin panel (stored by the data layer) and
      fall back to the seeded defaults, so the header and footer always render. */
   const SETTINGS_FALLBACK = {
     brandName: 'NOORAY',
-    brandNameFa: 'نورای',
-    tagline: 'عینک آفتابی اورجینال با ضمانت اصالت',
-    phone: '۰۲۱-۲۲۱۳۴۵۶۷',
-    phoneHref: '02122134567',
-    email: 'hello@nooray.ir',
-    address: 'تهران، خیابان ولیعصر، بالاتر از پارک‌وی، پلاک ۲۳۴۱',
-    hours: 'شنبه تا پنجشنبه، ۱۰ تا ۲۱',
+    brandNameAr: 'نوراي',
+    tagline: 'نظارات شمسية أصلية بضمان الأصالة',
+    phone: '011-456-7890',
+    phoneHref: '0114567890',
+    email: 'hello@nooray.sa',
+    address: 'الرياض، طريق الملك فهد، حي العليا، بجوار برج المملكة',
+    hours: 'السبت إلى الخميس، 10 صباحًا حتى 10 مساءً',
     instagram: 'https://instagram.com',
     telegram: 'https://telegram.org',
-    whatsapp: 'https://wa.me/989121234567',
+    whatsapp: 'https://wa.me/966500000000',
   };
   function settings() {
     const live = (window.NoorayData && window.NoorayData.settings && window.NoorayData.settings()) || {};
@@ -28,8 +28,8 @@
   }
 
   const fmtNum = (n) => nf.format(Math.round(Number(n) || 0));
-  const toman = (n) => `${fmtNum(n)} <small>تومان</small>`;
-  const fa = (v) => String(v).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const toman = (n) => `${fmtNum(n)} <small>ر.س</small>`;
+  const fa = (v) => String(v);
 
   const icons = {
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
@@ -124,7 +124,7 @@
         qty,
       });
     writeCart(items);
-    toast(`«${product.name}» به سبد اضافه شد`, 'ok');
+    toast(`«${product.name}» به سلة اضافه شد`, 'ok');
     openDrawer();
   }
   function setQty(slug, qty) {
@@ -139,8 +139,8 @@
   }
   function clearCart() { writeCart([]); }
 
-  const FREE_SHIPPING = 2000000;
-  const SHIPPING = 65000;
+  const FREE_SHIPPING = 300;
+  const SHIPPING = 25;
   function shippingCost(subtotal) {
     if (!subtotal) return 0;
     return subtotal >= FREE_SHIPPING ? 0 : SHIPPING;
@@ -174,19 +174,19 @@
     host.innerHTML = `
       <div class="topbar">
         <div class="container topbar-inner">
-          <div class="topbar-note">${icons.truck}<span class="topbar-long">ارسال رایگان برای سفارش‌های بالای ${fmtNum(FREE_SHIPPING)} تومان</span><span class="topbar-short">ارسال رایگان بالای ۲ میلیون تومان</span></div>
+          <div class="topbar-note">${icons.truck}<span class="topbar-long">توصيل مجاني للطلبات فوق ${fmtNum(FREE_SHIPPING)} ر.س</span><span class="topbar-short">توصيل مجاني فوق 300 ر.س</span></div>
           <div class="topbar-links">
             <a href="tel:${settings().phoneHref}">${settings().phone}</a>
             <span class="dot"></span>
-            <a href="shop.html?sort=newest">تازه رسیده‌ها</a>
+            <a href="shop.html?sort=newest">وصل حديثًا</a>
             <span class="dot"></span>
-            <a href="index.html#branches">شعب ما</a>
+            <a href="index.html#branches">فروعنا</a>
           </div>
         </div>
       </div>
       <header class="site-header">
         <div class="container header-inner">
-          <a class="logo" href="index.html" aria-label="${settings().brandNameFa}، صفحه اصلی">
+          <a class="logo" href="index.html" aria-label="${settings().brandNameAr}، الصفحة الرئيسية">
             ${sunMark}
             <span>
               <span class="logo-word">${settings().brandName}</span>
@@ -194,28 +194,28 @@
             </span>
           </a>
           <nav class="nav">
-            <a href="index.html" class="${active === 'home' ? 'active' : ''}">صفحه اصلی</a>
-            <a href="shop.html" class="${active === 'shop' ? 'active' : ''}">فروشگاه</a>
-            <a href="shop.html?category=men">عینک مردانه</a>
-            <a href="shop.html?category=women">عینک زنانه</a>
-            <a href="index.html#journal" class="${active === 'journal' ? 'active' : ''}">مجله</a>
-            <a href="index.html#branches">تماس با ما</a>
+            <a href="index.html" class="${active === 'home' ? 'active' : ''}">الرئيسية</a>
+            <a href="shop.html" class="${active === 'shop' ? 'active' : ''}">المتجر</a>
+            <a href="shop.html?category=men">نظارات رجالية</a>
+            <a href="shop.html?category=women">نظارات نسائية</a>
+            <a href="index.html#journal" class="${active === 'journal' ? 'active' : ''}">المجلة</a>
+            <a href="index.html#branches">اتصل بنا</a>
           </nav>
           <div class="header-actions">
-            <button class="icon-btn" id="search-btn" aria-label="جست‌وجو">${icons.search}</button>
-            <a class="icon-btn" href="${user ? 'account.html' : 'login.html'}" aria-label="حساب من">${icons.user}</a>
-            <button class="icon-btn" id="cart-btn" aria-label="سبد خرید">
+            <button class="icon-btn" id="search-btn" aria-label="بحث">${icons.search}</button>
+            <a class="icon-btn" href="${user ? 'account.html' : 'login.html'}" aria-label="حسابي">${icons.user}</a>
+            <button class="icon-btn" id="cart-btn" aria-label="سلة التسوق">
               ${icons.bag}<span class="cart-count" id="cart-count">۰</span>
             </button>
-            <button class="icon-btn menu-btn" id="menu-btn" aria-label="منو">${icons.menu}</button>
+            <button class="icon-btn menu-btn" id="menu-btn" aria-label="القائمة">${icons.menu}</button>
           </div>
         </div>
       </header>
       <div class="drawer-backdrop" id="drawer-backdrop"></div>
-      <aside class="drawer" id="cart-drawer" aria-label="سبد خرید">
+      <aside class="drawer" id="cart-drawer" aria-label="سلة التسوق">
         <div class="drawer-head">
-          <h3>سبد خرید</h3>
-          <button class="icon-btn" id="drawer-close" aria-label="بستن">${icons.close}</button>
+          <h3>سلة التسوق</h3>
+          <button class="icon-btn" id="drawer-close" aria-label="إغلاق">${icons.close}</button>
         </div>
         <div class="drawer-body" id="drawer-body"></div>
         <div class="drawer-foot" id="drawer-foot"></div>
@@ -274,8 +274,8 @@
     if (!body || !foot) return;
     const items = readCart();
     if (!items.length) {
-      body.innerHTML = `<div class="empty-state"><h3>سبد خرید خالی است</h3><p>از فروشگاه یک عینک انتخاب کنید.</p></div>`;
-      foot.innerHTML = `<a class="btn btn-dark btn-block" href="shop.html">رفتن به فروشگاه</a>`;
+      body.innerHTML = `<div class="empty-state"><h3>سلتك فارغة</h3><p>اختر نظارة من المتجر.</p></div>`;
+      foot.innerHTML = `<a class="btn btn-dark btn-block" href="shop.html">الذهاب إلى المتجر</a>`;
       return;
     }
     body.innerHTML = items
@@ -286,9 +286,9 @@
             <b>${i.name}</b>
             <span>${toman(i.price)}</span>
             <div class="qty" data-slug="${i.slug}">
-              <button data-act="minus" aria-label="کم کردن">−</button>
+              <button data-act="minus" aria-label="إنقاص">−</button>
               <span>${fa(i.qty)}</span>
-              <button data-act="plus" aria-label="زیاد کردن">+</button>
+              <button data-act="plus" aria-label="زيادة">+</button>
             </div>
           </div>
           <button class="remove-btn" data-remove="${i.slug}">حذف</button>
@@ -298,11 +298,11 @@
     const subtotal = cartSubtotal();
     const ship = shippingCost(subtotal);
     foot.innerHTML = `
-      <div class="row"><span>جمع کالاها</span><span>${toman(subtotal)}</span></div>
-      <div class="row"><span>ارسال</span><span>${ship ? toman(ship) : 'رایگان'}</span></div>
-      <div class="row total"><span>مبلغ قابل پرداخت</span><span>${toman(subtotal + ship)}</span></div>
-      <a class="btn btn-dark btn-block mt-2" href="checkout.html">ادامه و پرداخت</a>
-      <a class="btn btn-light btn-block mt-2" href="cart.html">مشاهده سبد</a>`;
+      <div class="row"><span>إجمالي المنتجات</span><span>${toman(subtotal)}</span></div>
+      <div class="row"><span>التوصيل</span><span>${ship ? toman(ship) : 'مجاني'}</span></div>
+      <div class="row total"><span>المبلغ المستحق</span><span>${toman(subtotal + ship)}</span></div>
+      <a class="btn btn-dark btn-block mt-2" href="checkout.html">متابعة والدفع</a>
+      <a class="btn btn-light btn-block mt-2" href="cart.html">عرض السلة</a>`;
 
     body.querySelectorAll('.qty button').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -317,7 +317,7 @@
       btn.addEventListener('click', () => {
         removeFromCart(btn.dataset.remove);
         renderDrawer();
-        toast('از سبد حذف شد');
+        toast('أُزيلت من السلة');
       });
     });
   }
@@ -335,31 +335,31 @@
                 ${sunMark}
                 <span><span class="logo-word">${st.brandName}</span><span class="logo-sub">EYEWEAR · TEHRAN</span></span>
               </a>
-              <p>${st.brandNameFa} از سال ۱۳۹۸ عینک آفتابی با لنز UV400 می‌فروشد. دو شعبه در تهران و شعبه‌هایی در مشهد و شیراز، با ضمانت اصالت و امکان تعویض تا ۷ روز.</p>
+              <p>${st.brandNameAr} تبيع النظارات الشمسية بعدسات UV400 منذ 2019. فرعان في الرياض وفروع في جدة والدمام، مع ضمان الأصالة وإمكانية الاستبدال حتى 7 أيام.</p>
               <div class="socials mt-2">
-                <a href="${st.instagram}" target="_blank" rel="noopener" aria-label="اینستاگرام">${icons.instagram}</a>
-                <a href="${st.telegram}" target="_blank" rel="noopener" aria-label="تلگرام">${icons.telegram}</a>
-                <a href="${st.whatsapp}" target="_blank" rel="noopener" aria-label="واتس‌اپ">${icons.whatsapp}</a>
+                <a href="${st.instagram}" target="_blank" rel="noopener" aria-label="إنستغرام">${icons.instagram}</a>
+                <a href="${st.telegram}" target="_blank" rel="noopener" aria-label="تيليغرام">${icons.telegram}</a>
+                <a href="${st.whatsapp}" target="_blank" rel="noopener" aria-label="واتساب">${icons.whatsapp}</a>
               </div>
             </div>
             <div class="footer-col">
-              <h4>فروشگاه</h4>
-              <a href="shop.html">همه عینک‌ها</a>
-              <a href="shop.html?category=men">عینک مردانه</a>
-              <a href="shop.html?category=women">عینک زنانه</a>
-              <a href="shop.html?category=sport">عینک اسپرت</a>
-              <a href="shop.html?category=optical">عینک طبی</a>
+              <h4>المتجر</h4>
+              <a href="shop.html">كل النظارات</a>
+              <a href="shop.html?category=men">نظارات رجالية</a>
+              <a href="shop.html?category=women">نظارات نسائية</a>
+              <a href="shop.html?category=sport">نظارات رياضية</a>
+              <a href="shop.html?category=optical">نظارات طبية</a>
             </div>
             <div class="footer-col">
-              <h4>پشتیبانی</h4>
-              <a href="index.html#branches">آدرس شعب</a>
-              <a href="account.html">پیگیری سفارش</a>
-              <a href="index.html#journal">مجله ${st.brandNameFa}</a>
-              <a href="index.html#newsletter">خبرنامه</a>
-              <a href="login.html">ورود و ثبت‌نام</a>
+              <h4>الدعم</h4>
+              <a href="index.html#branches">عناوين الفروع</a>
+              <a href="account.html">تتبع الطلب</a>
+              <a href="index.html#journal">مجلة ${st.brandNameAr}</a>
+              <a href="index.html#newsletter">النشرة البريدية</a>
+              <a href="login.html">تسجيل الدخول</a>
             </div>
             <div class="footer-col">
-              <h4>تماس با ما</h4>
+              <h4>اتصل بنا</h4>
               <ul class="footer-contact">
                 <li>${icons.pin}<span>${st.address}</span></li>
                 <li>${icons.phone}<span style="direction:ltr">${st.phone}</span></li>
@@ -369,8 +369,8 @@
             </div>
           </div>
           <div class="footer-bottom">
-            <span>© ۱۴۰۵ ${st.brandNameFa} · تمام حقوق محفوظ است.</span>
-            <span class="footer-credit">طراحی و توسعه <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">Omar Abdelaziz</a></span>
+            <span>© 2026 ${st.brandNameAr} · جميع الحقوق محفوظة.</span>
+            <span class="footer-credit">تصميم وتطوير <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">عمر عبدالعزيز</a></span>
           </div>
         </div>
       </footer>`;
@@ -396,7 +396,7 @@
         <a href="product.html?slug=${encodeURIComponent(p.slug)}" aria-label="${p.name}">
           <img src="${(p.images && p.images[0]) || ''}" alt="${p.name}" width="900" height="900">
         </a>
-        <button class="wish" aria-label="افزودن به علاقه‌مندی">${icons.heart}</button>
+        <button class="wish" aria-label="إضافة إلى المفضلة">${icons.heart}</button>
       </div>
       <div class="product-body">
         <span class="product-cat">${p.gender || ''}</span>
@@ -407,7 +407,7 @@
             ${off}
             <span class="price">${toman(p.price)}</span>
           </div>
-          <button class="add-btn" data-add="${p.slug}" aria-label="افزودن به سبد">${icons.plus}</button>
+          <button class="add-btn" data-add="${p.slug}" aria-label="إضافة إلى السلة">${icons.plus}</button>
         </div>
       </div>
     </article>`;

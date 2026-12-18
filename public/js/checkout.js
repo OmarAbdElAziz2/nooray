@@ -10,9 +10,9 @@
   if (!items.length) {
     $('#checkout-layout').classList.add('hidden');
     $('#order-success').classList.remove('hidden');
-    $('#order-success').innerHTML = `<h3>سبد خرید خالی است</h3>
-      <p class="muted mt-2">اول یک عینک انتخاب کنید.</p>
-      <a class="btn btn-dark mt-2" href="shop.html">رفتن به فروشگاه</a>`;
+    $('#order-success').innerHTML = `<h3>سلتك فارغة</h3>
+      <p class="muted mt-2">اختر نظارة أولًا.</p>
+      <a class="btn btn-dark mt-2" href="shop.html">الذهاب إلى المتجر</a>`;
     return;
   }
 
@@ -23,7 +23,7 @@
     $('#f-email').value = user.email || '';
   }
 
-  $('#checkout-items-count').textContent = `${N.fa(items.reduce((s, i) => s + i.qty, 0))} کالا در سفارش`;
+  $('#checkout-items-count').textContent = `${N.fa(items.reduce((s, i) => s + i.qty, 0))} منتج في الطلب`;
 
   function currentShipping() {
     const method = document.querySelector('input[name="shippingMethod"]:checked').value;
@@ -36,7 +36,7 @@
     const subtotal = N.cart.subtotal();
     const ship = currentShipping();
     $('#checkout-summary').innerHTML = `
-      <h3>خلاصه سفارش</h3>
+      <h3>ملخص الطلب</h3>
       ${items
         .map(
           (i) => `<div class="summary-row">
@@ -49,10 +49,10 @@
         )
         .join('')}
       <div class="summary-row" style="border-top:1px dashed var(--line);margin-top:6px;padding-top:12px">
-        <span>جمع کالاها</span><span>${N.toman(subtotal)}</span>
+        <span>إجمالي المنتجات</span><span>${N.toman(subtotal)}</span>
       </div>
-      <div class="summary-row"><span>ارسال</span><span>${ship ? N.toman(ship) : 'رایگان'}</span></div>
-      <div class="summary-row total"><span>مبلغ قابل پرداخت</span><span>${N.toman(subtotal + ship)}</span></div>`;
+      <div class="summary-row"><span>التوصيل</span><span>${ship ? N.toman(ship) : 'مجاني'}</span></div>
+      <div class="summary-row total"><span>المبلغ المستحق</span><span>${N.toman(subtotal + ship)}</span></div>`;
   }
 
   document.querySelectorAll('#ship-row .radio-card, #pay-row .radio-card').forEach((card) => {
@@ -72,7 +72,7 @@
     const btn = $('#submit-order');
     const data = Object.fromEntries(new FormData(form).entries());
     btn.disabled = true;
-    btn.textContent = 'در حال ثبت...';
+    btn.textContent = 'جارٍ التسجيل...';
     try {
       const res = await N.api('/orders', {
         method: 'POST',
@@ -99,11 +99,11 @@
       $('#success-number').textContent = order.orderNumber;
       $('#success-total').innerHTML = N.toman(order.total);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      N.toast('سفارش با موفقیت ثبت شد', 'ok');
+      N.toast('تم تسجيل الطلب بنجاح', 'ok');
     } catch (err) {
       N.toast(err.message, 'err');
       btn.disabled = false;
-      btn.textContent = 'ثبت سفارش';
+      btn.textContent = 'تأكيد الطلب';
     }
   });
 })();

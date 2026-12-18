@@ -18,7 +18,7 @@
     $('#tab-register').classList.toggle('active', !isLogin);
     $('#login-form').classList.toggle('hidden', !isLogin);
     $('#register-form').classList.toggle('hidden', isLogin);
-    $('#auth-title').textContent = isLogin ? 'ورود به حساب' : 'ساخت حساب جدید';
+    $('#auth-title').textContent = isLogin ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
   }
 
   $('#tab-login').addEventListener('click', () => setTab('login'));
@@ -37,7 +37,7 @@
         }),
       });
       N.setSession(res);
-      N.toast(`خوش آمدید ${res.user.name}`, 'ok');
+      N.toast(`أهلًا ${res.user.name}`, 'ok');
       setTimeout(() => go(res.user), 400);
     } catch (err) {
       N.toast(err.message, 'err');
@@ -60,7 +60,7 @@
         }),
       });
       N.setSession(res);
-      N.toast('حساب ساخته شد', 'ok');
+      N.toast('تم إنشاء الحساب', 'ok');
       setTimeout(() => go(res.user), 400);
     } catch (err) {
       N.toast(err.message, 'err');

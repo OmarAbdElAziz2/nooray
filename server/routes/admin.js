@@ -63,9 +63,9 @@ router.patch('/orders/:id', async (req, res, next) => {
   try {
     const allowed = ['pending', 'paid', 'processing', 'shipped', 'delivered', 'canceled'];
     const status = String(req.body.status || '');
-    if (!allowed.includes(status)) return res.status(400).json({ error: 'وضعیت نامعتبر است.' });
+    if (!allowed.includes(status)) return res.status(400).json({ error: 'الحالة غير صحيحة.' });
     const order = await Order.findByIdAndUpdate(req.params.id, { status }, { new: true }).lean();
-    if (!order) return res.status(404).json({ error: 'سفارش پیدا نشد.' });
+    if (!order) return res.status(404).json({ error: 'الطلب غير موجود.' });
     res.json(order);
   } catch (err) {
     next(err);
@@ -75,7 +75,7 @@ router.patch('/orders/:id', async (req, res, next) => {
 router.delete('/orders/:id', async (req, res, next) => {
   try {
     const order = await Order.findByIdAndDelete(req.params.id).lean();
-    if (!order) return res.status(404).json({ error: 'سفارش پیدا نشد.' });
+    if (!order) return res.status(404).json({ error: 'الطلب غير موجود.' });
     res.json({ ok: true });
   } catch (err) {
     next(err);
@@ -101,7 +101,7 @@ router.patch('/messages/:id', async (req, res, next) => {
       { handled: req.body.handled !== false },
       { new: true }
     ).lean();
-    if (!message) return res.status(404).json({ error: 'پیام پیدا نشد.' });
+    if (!message) return res.status(404).json({ error: 'الرسالة غير موجودة.' });
     res.json(message);
   } catch (err) {
     next(err);
@@ -111,7 +111,7 @@ router.patch('/messages/:id', async (req, res, next) => {
 router.delete('/messages/:id', async (req, res, next) => {
   try {
     const message = await Message.findByIdAndDelete(req.params.id).lean();
-    if (!message) return res.status(404).json({ error: 'پیام پیدا نشد.' });
+    if (!message) return res.status(404).json({ error: 'الرسالة غير موجودة.' });
     res.json({ ok: true });
   } catch (err) {
     next(err);
@@ -136,11 +136,11 @@ router.get('/customers', async (_req, res, next) => {
 const MODELS = { products: Product, categories: Category, branches: Branch, posts: Post, reviews: Review };
 const SLUGGED = new Set(['products', 'categories', 'posts']);
 const LABELS = {
-  products: 'محصول',
-  categories: 'دسته‌بندی',
-  branches: 'شعبه',
-  posts: 'مقاله',
-  reviews: 'نظر',
+  products: 'المنتج',
+  categories: 'التصنيف',
+  branches: 'الفرع',
+  posts: 'المقال',
+  reviews: 'التقييم',
 };
 const FIELDS = {
   products: ['slug', 'name', 'tagline', 'category', 'price', 'oldPrice', 'rating', 'reviewCount', 'badge', 'colors', 'lens', 'frame', 'gender', 'stock', 'bestseller', 'isNew', 'description', 'features', 'images', 'sortOrder'],
@@ -153,18 +153,18 @@ const NUMBERS = new Set(['price', 'oldPrice', 'rating', 'reviewCount', 'stock', 
 const LISTS = new Set(['colors', 'features', 'images']);
 const BOOLEANS = new Set(['bestseller', 'isNew', 'featured', 'verified']);
 const FIELD_LABELS = {
-  name: 'نام',
-  title: 'عنوان',
-  category: 'دسته',
-  price: 'قیمت',
-  images: 'تصاویر',
-  city: 'شهر',
-  address: 'نشانی',
-  phone: 'تلفن',
-  excerpt: 'خلاصه',
-  productSlug: 'محصول',
-  author: 'نام نویسنده',
-  body: 'متن',
+  name: 'الاسم',
+  title: 'العنوان',
+  category: 'التصنيف',
+  price: 'السعر',
+  images: 'الصور',
+  city: 'المدينة',
+  address: 'العنوان',
+  phone: 'الهاتف',
+  excerpt: 'الملخص',
+  productSlug: 'المنتج',
+  author: 'اسم الكاتب',
+  body: 'النص',
 };
 
 const REQUIRED = {
@@ -199,7 +199,7 @@ function pickBody(name, body) {
       if (v === '' || v === null) continue;
       const n = Number(v);
       if (Number.isNaN(n)) {
-        const e = new Error(`«${FIELD_LABELS[f] || f}» باید عدد باشد.`);
+        const e = new Error(`«${FIELD_LABELS[f] || f}» يجب أن يكون رقمًا.`);
         e.status = 400;
         throw e;
       }
@@ -225,7 +225,7 @@ async function findDoc(name, id) {
 router.get('/:collection', async (req, res, next) => {
   try {
     const name = req.params.collection;
-    if (!MODELS[name]) return res.status(404).json({ error: 'این مسیر در API وجود ندارد.' });
+    if (!MODELS[name]) return res.status(404).json({ error: 'هذا المسار غير موجود.' });
     const list = await MODELS[name].find().sort({ sortOrder: 1, createdAt: -1 }).lean();
     res.json(list);
   } catch (err) {
@@ -236,21 +236,21 @@ router.get('/:collection', async (req, res, next) => {
 router.post('/:collection', async (req, res, next) => {
   try {
     const name = req.params.collection;
-    if (!MODELS[name]) return res.status(404).json({ error: 'این مسیر در API وجود ندارد.' });
+    if (!MODELS[name]) return res.status(404).json({ error: 'هذا المسار غير موجود.' });
     const data = pickBody(name, req.body || {});
     for (const f of REQUIRED[name]) {
       const v = data[f];
       if (v == null || v === '' || (Array.isArray(v) && !v.length) || (NUMBERS.has(f) && !(Number(v) > 0))) {
-        return res.status(400).json({ error: `«${FIELD_LABELS[f] || f}» را کامل وارد کنید.` });
+        return res.status(400).json({ error: `«${FIELD_LABELS[f] || f}» مطلوب.` });
       }
     }
     if (name === 'products') {
       const cat = await Category.findOne({ slug: data.category });
-      if (!cat) return res.status(400).json({ error: 'دسته‌ای با این نشانی وجود ندارد.' });
+      if (!cat) return res.status(400).json({ error: 'لا يوجد تصنيف بهذا العنوان.' });
     }
     if (name === 'reviews') {
       const product = await Product.findOne({ slug: data.productSlug });
-      if (!product) return res.status(400).json({ error: 'محصولی با این نشانی وجود ندارد.' });
+      if (!product) return res.status(400).json({ error: 'لا يوجد منتج بهذا العنوان.' });
     }
     if (SLUGGED.has(name)) {
       const base = data.slug || slugify(data.name || data.title);
@@ -269,20 +269,20 @@ router.post('/:collection', async (req, res, next) => {
 router.patch('/:collection/:id', async (req, res, next) => {
   try {
     const name = req.params.collection;
-    if (!MODELS[name]) return res.status(404).json({ error: 'این مسیر در API وجود ندارد.' });
+    if (!MODELS[name]) return res.status(404).json({ error: 'هذا المسار غير موجود.' });
     const doc = await findDoc(name, req.params.id);
     if (!doc) return res.status(404).json({ error: `${LABELS[name]} پیدا نشد.` });
     const data = pickBody(name, req.body || {});
     if (name === 'products' && data.category) {
       const cat = await Category.findOne({ slug: data.category });
-      if (!cat) return res.status(400).json({ error: 'دسته‌ای با این نشانی وجود ندارد.' });
+      if (!cat) return res.status(400).json({ error: 'لا يوجد تصنيف بهذا العنوان.' });
     }
     if (name === 'products' && 'images' in data && !data.images.length) {
-      return res.status(400).json({ error: 'برای محصول حداقل یک تصویر لازم است.' });
+      return res.status(400).json({ error: 'المنتج يحتاج صورة واحدة على الأقل.' });
     }
     if (SLUGGED.has(name) && data.slug && data.slug !== doc.slug) {
       const clash = await MODELS[name].exists({ slug: data.slug, _id: { $ne: doc._id } });
-      if (clash) return res.status(400).json({ error: 'این نشانی صفحه قبلاً استفاده شده است.' });
+      if (clash) return res.status(400).json({ error: 'هذا العنوان مستخدم من قبل.' });
     }
     Object.assign(doc, data);
     await doc.save();
@@ -295,13 +295,13 @@ router.patch('/:collection/:id', async (req, res, next) => {
 router.delete('/:collection/:id', async (req, res, next) => {
   try {
     const name = req.params.collection;
-    if (!MODELS[name]) return res.status(404).json({ error: 'این مسیر در API وجود ندارد.' });
+    if (!MODELS[name]) return res.status(404).json({ error: 'هذا المسار غير موجود.' });
     const doc = await findDoc(name, req.params.id);
     if (!doc) return res.status(404).json({ error: `${LABELS[name]} پیدا نشد.` });
     if (name === 'categories') {
       const used = await Product.countDocuments({ category: doc.slug });
       if (used) {
-        return res.status(400).json({ error: 'این دسته هنوز محصول دارد. اول محصول‌هایش را جابه‌جا یا حذف کنید.' });
+        return res.status(400).json({ error: 'هذا التصنيف لا يزال يحتوي منتجات. انقل منتجاته أو احذفها أولًا.' });
       }
     }
     if (name === 'products') await Review.deleteMany({ productSlug: doc.slug });
@@ -315,7 +315,7 @@ router.delete('/:collection/:id', async (req, res, next) => {
 /* ------------------------------------------------------------------ *
  * site settings
  * ------------------------------------------------------------------ */
-const SETTING_FIELDS = ['brandName', 'brandNameFa', 'tagline', 'phone', 'phoneHref', 'email', 'address', 'hours', 'instagram', 'telegram', 'whatsapp'];
+const SETTING_FIELDS = ['brandName', 'brandNameAr', 'tagline', 'phone', 'phoneHref', 'email', 'address', 'hours', 'instagram', 'telegram', 'whatsapp'];
 
 router.get('/settings', async (_req, res, next) => {
   try {
@@ -332,11 +332,11 @@ router.patch('/settings', async (req, res, next) => {
     for (const f of SETTING_FIELDS) if (f in (req.body || {})) patch[f] = String(req.body[f] == null ? '' : req.body[f]).trim();
     const current = (await Settings.findOne({ key: 'site' }).lean()) || {};
     const merged = { ...current, ...patch };
-    if (!merged.brandNameFa || !merged.phone || !merged.address) {
-      return res.status(400).json({ error: 'نام فروشگاه، تلفن و نشانی را کامل وارد کنید.' });
+    if (!merged.brandNameAr || !merged.phone || !merged.address) {
+      return res.status(400).json({ error: 'اسم المتجر والهاتف والعنوان مطلوبة.' });
     }
     if (merged.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(merged.email)) {
-      return res.status(400).json({ error: 'ایمیل معتبر نیست.' });
+      return res.status(400).json({ error: 'البريد الإلكتروني غير صحيح.' });
     }
     const doc = await Settings.findOneAndUpdate({ key: 'site' }, { $set: merged }, { new: true, upsert: true }).lean();
     res.json(doc);

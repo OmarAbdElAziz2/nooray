@@ -39,12 +39,12 @@ router.use('/auth', authRoutes);
 router.use('/orders', orderRoutes);
 router.use('/admin', adminRoutes);
 
-router.use((_req, res) => res.status(404).json({ error: 'این مسیر در API وجود ندارد.' }));
+router.use((_req, res) => res.status(404).json({ error: 'هذا المسار غير موجود.' }));
 
 // eslint-disable-next-line no-unused-vars
 router.use((err, _req, res, _next) => {
   console.error('[nooray api]', err.message);
-  res.status(err.status || 500).json({ error: 'خطای سرور. کمی بعد دوباره تلاش کنید.' });
+  res.status(err.status || 500).json({ error: 'خطأ في الخادم. حاول مرة أخرى بعد قليل.' });
 });
 
 module.exports = router;

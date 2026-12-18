@@ -19,19 +19,19 @@
     <div class="avatar">${initials}</div>
     <h3 style="font-size:16px">${user.name}</h3>
     <p class="muted" style="font-size:12.5px">${user.email}</p>
-    <p class="muted" style="font-size:12.5px">${user.phone || 'شماره ثبت نشده'}</p>
+    <p class="muted" style="font-size:12.5px">${user.phone || 'لم يُسجَّل رقم'}</p>
     <div class="mt-3" style="display:grid;gap:8px">
-      <a class="btn btn-light btn-sm" href="shop.html">ادامه خرید</a>
-      ${user.role === 'admin' ? '<a class="btn btn-yellow btn-sm" href="admin.html">پنل مدیریت</a>' : ''}
+      <a class="btn btn-light btn-sm" href="shop.html">متابعة التسوق</a>
+      ${user.role === 'admin' ? '<a class="btn btn-yellow btn-sm" href="admin.html">لوحة الإدارة</a>' : ''}
     </div>`;
 
   const statusFa = {
-    pending: 'در انتظار پرداخت',
-    paid: 'پرداخت شده',
-    processing: 'در حال آماده‌سازی',
-    shipped: 'ارسال شده',
-    delivered: 'تحویل شده',
-    canceled: 'لغو شده',
+    pending: 'بانتظار الدفع',
+    paid: 'مدفوع',
+    processing: 'قيد التجهيز',
+    shipped: 'تم الشحن',
+    delivered: 'تم التوصيل',
+    canceled: 'ملغى',
   };
 
   const fmtDate = (iso) => {
@@ -47,9 +47,9 @@
       const orders = await N.api('/auth/me/orders');
       if (!orders.length) {
         $('#orders-list').innerHTML = `<div class="empty-state" style="padding:30px 10px">
-          <h3>هنوز سفارشی ثبت نکرده‌اید</h3>
-          <p>اولین عینک‌تان را انتخاب کنید.</p>
-          <a class="btn btn-dark mt-2" href="shop.html">رفتن به فروشگاه</a></div>`;
+          <h3>لم تسجّل أي طلب بعد</h3>
+          <p>اختر نظارتك الأولى.</p>
+          <a class="btn btn-dark mt-2" href="shop.html">الذهاب إلى المتجر</a></div>`;
         return;
       }
       $('#orders-list').innerHTML = orders

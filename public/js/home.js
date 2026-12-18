@@ -12,7 +12,7 @@
       .map(
         (c) => `<a class="cat-card" href="${c.href}">
           <img src="${c.image}" alt="${c.name}" loading="lazy">
-          <span class="cat-label"><b>${c.name}</b><span>${N.fa(c.count)} مدل</span></span>
+          <span class="cat-label"><b>${c.name}</b><span>${N.fa(c.count)} موديل</span></span>
         </a>`
       )
       .join('');
@@ -61,7 +61,7 @@
               <img src="${p.image}" alt="${p.title}" loading="lazy">
               <div>
                 <h4>${p.title}</h4>
-                <span>${p.tag} · ${N.fa(p.readMinutes)} دقیقه مطالعه</span>
+                <span>${p.tag} · ${N.fa(p.readMinutes)} دقيقة قراءة</span>
               </div>
             </article>`
           )
@@ -80,7 +80,7 @@
           <p>${b.address}</p>
           <p class="phone">${b.phone}</p>
           <p style="color:var(--muted)">${b.hours}</p>
-          <a class="map" href="${b.mapUrl}" target="_blank" rel="noopener">مسیریابی روی نقشه ←</a>
+          <a class="map" href="${b.mapUrl}" target="_blank" rel="noopener">الاتجاهات على الخريطة ←</a>
         </article>`
       )
       .join('');
@@ -120,7 +120,7 @@
         await loadCatalog();
       });
     } catch (err) {
-      N.toast(err.message || 'خطا در بارگذاری صفحه', 'err');
+      N.toast(err.message || 'تعذّر تحميل الصفحة', 'err');
     }
   }
 

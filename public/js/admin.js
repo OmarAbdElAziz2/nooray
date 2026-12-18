@@ -13,16 +13,16 @@
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
   const esc = (v) =>
     String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const toman = (n) => `${N.fmtNum(n)} تومان`;
+  const toman = (n) => `${N.fmtNum(n)} ر.س`;
   const fa = (n) => N.fa(n);
 
   const STATUS = {
-    pending: 'در انتظار پرداخت',
-    paid: 'پرداخت شده',
-    processing: 'در حال آماده‌سازی',
-    shipped: 'ارسال شده',
-    delivered: 'تحویل شده',
-    canceled: 'لغو شده',
+    pending: 'بانتظار الدفع',
+    paid: 'مدفوع',
+    processing: 'قيد التجهيز',
+    shipped: 'تم الشحن',
+    delivered: 'تم التوصيل',
+    canceled: 'ملغى',
   };
   const fmtDate = (iso) => {
     try {
@@ -55,140 +55,140 @@
    * what each panel shows and which fields the editor form has
    * ------------------------------------------------------------------ */
   const SECTIONS = [
-    { id: 'overview', label: 'داشبورد', icon: 'grid' },
-    { id: 'orders', label: 'سفارش‌ها', icon: 'bag' },
-    { id: 'products', label: 'محصولات', icon: 'box' },
-    { id: 'categories', label: 'دسته‌بندی‌ها', icon: 'tags' },
-    { id: 'branches', label: 'شعبه‌ها', icon: 'pin' },
-    { id: 'reviews', label: 'نظرات مشتریان', icon: 'star' },
-    { id: 'posts', label: 'مقالات مجله', icon: 'doc' },
-    { id: 'messages', label: 'پیام‌ها', icon: 'mail' },
-    { id: 'customers', label: 'مشتریان', icon: 'users' },
-    { id: 'settings', label: 'تنظیمات سایت', icon: 'gear' },
+    { id: 'overview', label: 'الرئيسية', icon: 'grid' },
+    { id: 'orders', label: 'الطلبات', icon: 'bag' },
+    { id: 'products', label: 'المنتجات', icon: 'box' },
+    { id: 'categories', label: 'التصنيفات', icon: 'tags' },
+    { id: 'branches', label: 'الفروع', icon: 'pin' },
+    { id: 'reviews', label: 'تقييمات العملاء', icon: 'star' },
+    { id: 'posts', label: 'مقالات المجلة', icon: 'doc' },
+    { id: 'messages', label: 'الرسائل', icon: 'mail' },
+    { id: 'customers', label: 'العملاء', icon: 'users' },
+    { id: 'settings', label: 'إعدادات الموقع', icon: 'gear' },
   ];
 
-  const imageHint = 'مسیر تصویر داخل پوشه img، مثل img/p-cateye.jpg';
+  const imageHint = 'مسار الصورة داخل مجلد img، مثل img/p-cateye.jpg';
 
   const FORMS = {
     products: {
       single: 'محصول',
-      note: 'نام و قیمت اجباری است. رنگ‌ها، ویژگی‌ها و تصاویر را با ویرگول جدا کنید.',
+      note: 'الاسم والسعر مطلوبان. افصل الألوان والمزايا والصور بفاصلة.',
       fields: [
-        { name: 'name', label: 'نام محصول', type: 'text', required: true, full: true },
-        { name: 'slug', label: 'نشانی صفحه (اختیاری)', type: 'text', hint: 'خالی بگذارید تا از نام ساخته شود' },
-        { name: 'category', label: 'دسته', type: 'select', options: () => (state.data.categories || []).map((c) => [c.slug, c.name]), required: true },
-        { name: 'price', label: 'قیمت (تومان)', type: 'number', required: true },
-        { name: 'oldPrice', label: 'قیمت پیش از تخفیف', type: 'number' },
-        { name: 'stock', label: 'موجودی', type: 'number' },
-        { name: 'badge', label: 'برچسب (پرفروش، جدید…)', type: 'text' },
-        { name: 'tagline', label: 'شعار کوتاه', type: 'text', full: true },
-        { name: 'gender', label: 'مناسب برای', type: 'select', options: () => [['زنانه', 'زنانه'], ['مردانه', 'مردانه'], ['یونیسکس', 'یونیسکس'], ['بچگانه', 'بچگانه']] },
-        { name: 'lens', label: 'لنز', type: 'text' },
-        { name: 'frame', label: 'فریم', type: 'text' },
-        { name: 'colors', label: 'رنگ‌ها', type: 'text', hint: 'مشکی، قهوه‌ای' },
-        { name: 'images', label: 'تصاویر', type: 'text', hint: imageHint, full: true },
-        { name: 'features', label: 'ویژگی‌ها', type: 'textarea', hint: 'هر ویژگی با ویرگول یا خط جدید', full: true },
-        { name: 'description', label: 'توضیحات', type: 'textarea', full: true },
-        { name: 'rating', label: 'امتیاز (۰ تا ۵)', type: 'number' },
-        { name: 'reviewCount', label: 'تعداد نظر', type: 'number' },
-        { name: 'sortOrder', label: 'ترتیب نمایش', type: 'number' },
-        { name: 'bestseller', label: 'در پرفروش‌ها نشان داده شود', type: 'checkbox' },
-        { name: 'isNew', label: 'برچسب تازه رسیده', type: 'checkbox' },
+        { name: 'name', label: 'اسم المنتج', type: 'text', required: true, full: true },
+        { name: 'slug', label: 'رابط الصفحة (اختياري)', type: 'text', hint: 'اتركه فارغًا ليُبنى من الاسم' },
+        { name: 'category', label: 'التصنيف', type: 'select', options: () => (state.data.categories || []).map((c) => [c.slug, c.name]), required: true },
+        { name: 'price', label: 'السعر (ر.س)', type: 'number', required: true },
+        { name: 'oldPrice', label: 'السعر قبل التخفيض', type: 'number' },
+        { name: 'stock', label: 'المخزون', type: 'number' },
+        { name: 'badge', label: 'الشارة (الأكثر مبيعًا، جديد…)', type: 'text' },
+        { name: 'tagline', label: 'وصف قصير', type: 'text', full: true },
+        { name: 'gender', label: 'مناسب لـ', type: 'select', options: () => [['نسائي', 'نسائي'], ['رجالي', 'رجالي'], ['للجنسين', 'للجنسين'], ['أطفال', 'أطفال']] },
+        { name: 'lens', label: 'العدسة', type: 'text' },
+        { name: 'frame', label: 'الإطار', type: 'text' },
+        { name: 'colors', label: 'الألوان', type: 'text', hint: 'أسود، بني' },
+        { name: 'images', label: 'الصور', type: 'text', hint: imageHint, full: true },
+        { name: 'features', label: 'المزايا', type: 'textarea', hint: 'كل ميزة بفاصلة أو في سطر', full: true },
+        { name: 'description', label: 'الوصف', type: 'textarea', full: true },
+        { name: 'rating', label: 'التقييم (0 إلى 5)', type: 'number' },
+        { name: 'reviewCount', label: 'عدد التقييمات', type: 'number' },
+        { name: 'sortOrder', label: 'ترتيب العرض', type: 'number' },
+        { name: 'bestseller', label: 'يظهر في الأكثر مبيعًا', type: 'checkbox' },
+        { name: 'isNew', label: 'شارة وصل حديثًا', type: 'checkbox' },
       ],
       columns: [
-        { label: 'نام', cell: (p) => `<b>${esc(p.name)}</b><div class="muted" style="font-size:11.5px">${esc(p.tagline || '')}</div>` },
-        { label: 'دسته', cell: (p) => esc((state.data.categories || []).find((c) => c.slug === p.category)?.name || p.category) },
-        { label: 'قیمت', cell: (p) => toman(p.price) },
-        { label: 'موجودی', cell: (p) => fa(p.stock == null ? 0 : p.stock) },
-        { label: 'وضعیت', cell: (p) => `${p.bestseller ? '<span class="tag-mini on">پرفروش</span> ' : ''}${p.isNew ? '<span class="tag-mini">جدید</span>' : ''}` },
+        { label: 'الاسم', cell: (p) => `<b>${esc(p.name)}</b><div class="muted" style="font-size:11.5px">${esc(p.tagline || '')}</div>` },
+        { label: 'التصنيف', cell: (p) => esc((state.data.categories || []).find((c) => c.slug === p.category)?.name || p.category) },
+        { label: 'السعر', cell: (p) => toman(p.price) },
+        { label: 'المخزون', cell: (p) => fa(p.stock == null ? 0 : p.stock) },
+        { label: 'الحالة', cell: (p) => `${p.bestseller ? '<span class="tag-mini on">الأكثر مبيعًا</span> ' : ''}${p.isNew ? '<span class="tag-mini">جديد</span>' : ''}` },
       ],
     },
     categories: {
-      single: 'دسته‌بندی',
-      note: 'دسته‌ای که محصول دارد حذف نمی‌شود؛ اول محصول‌هایش را جابه‌جا کنید.',
+      single: 'التصنيف',
+      note: 'لا يمكن حذف تصنيف يحتوي منتجات؛ انقل منتجاته أولًا.',
       fields: [
-        { name: 'name', label: 'نام دسته', type: 'text', required: true },
-        { name: 'slug', label: 'نشانی (اختیاری)', type: 'text', hint: 'مثل men یا optical' },
-        { name: 'caption', label: 'توضیح کوتاه', type: 'text', full: true },
-        { name: 'image', label: 'تصویر', type: 'text', hint: imageHint, full: true },
-        { name: 'sortOrder', label: 'ترتیب نمایش', type: 'number' },
+        { name: 'name', label: 'اسم التصنيف', type: 'text', required: true },
+        { name: 'slug', label: 'الرابط (اختياري)', type: 'text', hint: 'مثل men أو optical' },
+        { name: 'caption', label: 'وصف قصير', type: 'text', full: true },
+        { name: 'image', label: 'الصورة', type: 'text', hint: imageHint, full: true },
+        { name: 'sortOrder', label: 'ترتيب العرض', type: 'number' },
       ],
       columns: [
         { label: 'نام', cell: (c) => `<b>${esc(c.name)}</b><div class="muted" style="font-size:11.5px">${esc(c.caption || '')}</div>` },
-        { label: 'نشانی', cell: (c) => esc(c.slug) },
-        { label: 'تعداد محصول', cell: (c) => fa((state.data.products || []).filter((p) => p.category === c.slug).length) },
-        { label: 'ترتیب', cell: (c) => fa(c.sortOrder) },
+        { label: 'الرابط', cell: (c) => esc(c.slug) },
+        { label: 'عدد المنتجات', cell: (c) => fa((state.data.products || []).filter((p) => p.category === c.slug).length) },
+        { label: 'الترتيب', cell: (c) => fa(c.sortOrder) },
       ],
     },
     branches: {
-      single: 'شعبه',
+      single: 'الفرع',
       fields: [
-        { name: 'name', label: 'نام شعبه', type: 'text', required: true },
-        { name: 'city', label: 'شهر', type: 'text', required: true },
-        { name: 'address', label: 'نشانی', type: 'text', required: true, full: true },
-        { name: 'phone', label: 'تلفن', type: 'text', required: true },
-        { name: 'hours', label: 'ساعات کاری', type: 'text' },
-        { name: 'mapUrl', label: 'لینک نقشه', type: 'text', full: true },
-        { name: 'sortOrder', label: 'ترتیب نمایش', type: 'number' },
+        { name: 'name', label: 'اسم الفرع', type: 'text', required: true },
+        { name: 'city', label: 'المدينة', type: 'text', required: true },
+        { name: 'address', label: 'العنوان', type: 'text', required: true, full: true },
+        { name: 'phone', label: 'الهاتف', type: 'text', required: true },
+        { name: 'hours', label: 'ساعات العمل', type: 'text' },
+        { name: 'mapUrl', label: 'رابط الخريطة', type: 'text', full: true },
+        { name: 'sortOrder', label: 'ترتيب العرض', type: 'number' },
       ],
       columns: [
-        { label: 'شعبه', cell: (b) => `<b>${esc(b.name)}</b><div class="muted" style="font-size:11.5px">${esc(b.city)}</div>` },
-        { label: 'نشانی', cell: (b) => esc(b.address) },
-        { label: 'تلفن', cell: (b) => `<span style="direction:ltr;display:inline-block">${esc(b.phone)}</span>` },
-        { label: 'ساعات کاری', cell: (b) => esc(b.hours) },
+        { label: 'الفرع', cell: (b) => `<b>${esc(b.name)}</b><div class="muted" style="font-size:11.5px">${esc(b.city)}</div>` },
+        { label: 'العنوان', cell: (b) => esc(b.address) },
+        { label: 'الهاتف', cell: (b) => `<span style="direction:ltr;display:inline-block">${esc(b.phone)}</span>` },
+        { label: 'ساعات العمل', cell: (b) => esc(b.hours) },
       ],
     },
     reviews: {
-      single: 'نظر',
-      note: 'نظرها زیر صفحه همان محصول نمایش داده می‌شوند.',
+      single: 'تقييم',
+      note: 'تظهر التقييمات أسفل صفحة المنتج نفسه.',
       fields: [
-        { name: 'productSlug', label: 'محصول', type: 'select', required: true, options: () => (state.data.products || []).map((p) => [p.slug, p.name]) },
-        { name: 'author', label: 'نام نویسنده', type: 'text', required: true },
-        { name: 'rating', label: 'امتیاز (۱ تا ۵)', type: 'number' },
-        { name: 'title', label: 'عنوان نظر', type: 'text' },
-        { name: 'body', label: 'متن نظر', type: 'textarea', required: true, full: true },
-        { name: 'verified', label: 'خرید تأییدشده', type: 'checkbox' },
+        { name: 'productSlug', label: 'المنتج', type: 'select', required: true, options: () => (state.data.products || []).map((p) => [p.slug, p.name]) },
+        { name: 'author', label: 'اسم الكاتب', type: 'text', required: true },
+        { name: 'rating', label: 'التقييم (1 إلى 5)', type: 'number' },
+        { name: 'title', label: 'عنوان التقييم', type: 'text' },
+        { name: 'body', label: 'نص التقييم', type: 'textarea', required: true, full: true },
+        { name: 'verified', label: 'شراء موثّق', type: 'checkbox' },
       ],
       columns: [
-        { label: 'محصول', cell: (r) => esc((state.data.products || []).find((p) => p.slug === r.productSlug)?.name || r.productSlug) },
-        { label: 'نویسنده', cell: (r) => `<b>${esc(r.author)}</b>` },
-        { label: 'امتیاز', cell: (r) => `${N.starsHTML(r.rating)}` },
-        { label: 'متن', cell: (r) => `<span style="max-width:420px;display:inline-block">${esc(r.body)}</span>` },
+        { label: 'المنتج', cell: (r) => esc((state.data.products || []).find((p) => p.slug === r.productSlug)?.name || r.productSlug) },
+        { label: 'الكاتب', cell: (r) => `<b>${esc(r.author)}</b>` },
+        { label: 'التقييم', cell: (r) => `${N.starsHTML(r.rating)}` },
+        { label: 'النص', cell: (r) => `<span style="max-width:420px;display:inline-block">${esc(r.body)}</span>` },
       ],
     },
     posts: {
-      single: 'مقاله',
+      single: 'مقال',
       fields: [
-        { name: 'title', label: 'عنوان', type: 'text', required: true, full: true },
-        { name: 'slug', label: 'نشانی (اختیاری)', type: 'text' },
-        { name: 'tag', label: 'برچسب', type: 'text' },
-        { name: 'excerpt', label: 'خلاصه', type: 'textarea', required: true, full: true },
-        { name: 'body', label: 'متن کامل', type: 'textarea', full: true },
-        { name: 'image', label: 'تصویر', type: 'text', hint: imageHint, full: true },
-        { name: 'readMinutes', label: 'زمان مطالعه (دقیقه)', type: 'number' },
-        { name: 'featured', label: 'مقاله اصلی صفحه', type: 'checkbox' },
+        { name: 'title', label: 'العنوان', type: 'text', required: true, full: true },
+        { name: 'slug', label: 'الرابط (اختياري)', type: 'text' },
+        { name: 'tag', label: 'الوسم', type: 'text' },
+        { name: 'excerpt', label: 'الملخص', type: 'textarea', required: true, full: true },
+        { name: 'body', label: 'النص الكامل', type: 'textarea', full: true },
+        { name: 'image', label: 'الصورة', type: 'text', hint: imageHint, full: true },
+        { name: 'readMinutes', label: 'زمن القراءة (دقائق)', type: 'number' },
+        { name: 'featured', label: 'المقال الرئيسي في الصفحة', type: 'checkbox' },
       ],
       columns: [
-        { label: 'عنوان', cell: (p) => `<b>${esc(p.title)}</b><div class="muted" style="font-size:11.5px">${esc(p.excerpt || '')}</div>` },
-        { label: 'برچسب', cell: (p) => `<span class="tag-mini">${esc(p.tag || '')}</span>` },
-        { label: 'زمان مطالعه', cell: (p) => `${fa(p.readMinutes)} دقیقه` },
+        { label: 'العنوان', cell: (p) => `<b>${esc(p.title)}</b><div class="muted" style="font-size:11.5px">${esc(p.excerpt || '')}</div>` },
+        { label: 'الوسم', cell: (p) => `<span class="tag-mini">${esc(p.tag || '')}</span>` },
+        { label: 'زمن القراءة', cell: (p) => `${fa(p.readMinutes)} دقيقة` },
       ],
     },
     settings: {
-      single: 'تنظیمات',
-      note: 'این مقادیر در هدر و فوتر همه صفحه‌ها استفاده می‌شوند.',
+      single: 'الإعدادات',
+      note: 'تظهر هذه القيم في رأس وتذييل كل الصفحات.',
       fields: [
-        { name: 'brandNameFa', label: 'نام فروشگاه (فارسی)', type: 'text', required: true },
-        { name: 'brandName', label: 'نام لاتین (لوگو)', type: 'text', required: true },
-        { name: 'tagline', label: 'شعار فروشگاه', type: 'text', full: true },
-        { name: 'phone', label: 'تلفن', type: 'text', required: true },
-        { name: 'phoneHref', label: 'تلفن برای لینک تماس', type: 'text', hint: 'بدون فاصله، مثل 02122134567' },
-        { name: 'email', label: 'ایمیل', type: 'text' },
-        { name: 'address', label: 'نشانی', type: 'text', required: true, full: true },
-        { name: 'hours', label: 'ساعات کاری', type: 'text', full: true },
-        { name: 'instagram', label: 'اینستاگرام', type: 'text' },
-        { name: 'telegram', label: 'تلگرام', type: 'text' },
-        { name: 'whatsapp', label: 'واتس‌اپ', type: 'text' },
+        { name: 'brandNameAr', label: 'اسم المتجر (بالعربية)', type: 'text', required: true },
+        { name: 'brandName', label: 'الاسم اللاتيني (الشعار)', type: 'text', required: true },
+        { name: 'tagline', label: 'شعار المتجر', type: 'text', full: true },
+        { name: 'phone', label: 'الهاتف', type: 'text', required: true },
+        { name: 'phoneHref', label: 'الهاتف لرابط الاتصال', type: 'text', hint: 'بدون مسافات، مثل 0114567890' },
+        { name: 'email', label: 'البريد الإلكتروني', type: 'text' },
+        { name: 'address', label: 'العنوان', type: 'text', required: true, full: true },
+        { name: 'hours', label: 'ساعات العمل', type: 'text', full: true },
+        { name: 'instagram', label: 'إنستغرام', type: 'text' },
+        { name: 'telegram', label: 'تيليغرام', type: 'text' },
+        { name: 'whatsapp', label: 'واتساب', type: 'text' },
       ],
     },
   };
@@ -203,11 +203,11 @@
     const actions = opts.actions !== false;
     return `<div class="table-wrap"><table class="data"><thead><tr>${columns
       .map((c) => `<th>${esc(c.label)}</th>`)
-      .join('')}${actions ? '<th>مدیریت</th>' : ''}</tr></thead><tbody>${rows
+      .join('')}${actions ? '<th>إدارة</th>' : ''}</tr></thead><tbody>${rows
       .map(
         (row) => `<tr>${columns.map((c) => `<td>${c.cell(row)}</td>`).join('')}
           ${actions ? `<td><div class="admin-actions">
-            <button class="icon-act" data-edit="${esc(row.id || row.slug)}" aria-label="ویرایش">${ICONS.edit}</button>
+            <button class="icon-act" data-edit="${esc(row.id || row.slug)}" aria-label="تعديل">${ICONS.edit}</button>
             <button class="icon-act danger" data-del="${esc(row.id || row.slug)}" aria-label="حذف">${ICONS.trash}</button>
           </div></td>` : ''}</tr>`
       )
@@ -217,14 +217,14 @@
   function statCards() {
     const s = state.data.stats || {};
     const cards = [
-      ['درآمد کل', toman(s.revenue || 0)],
-      ['سفارش‌ها', `${fa(s.orders || 0)} سفارش`],
-      ['سفارش‌های باز', `${fa(s.openOrders || 0)} سفارش`],
-      ['میانگین سفارش', toman(s.averageOrder || 0)],
-      ['کالاهای فروخته‌شده', `${fa(s.itemsSold || 0)} عدد`],
-      ['محصولات', `${fa(s.products || 0)} مدل`],
-      ['مشتریان', `${fa(s.customers || 0)} نفر`],
-      ['پیام‌ها', `${fa(s.messages || 0)} مورد`],
+      ['إجمالي الإيرادات', toman(s.revenue || 0)],
+      ['الطلبات', `${fa(s.orders || 0)} طلب`],
+      ['الطلبات المفتوحة', `${fa(s.openOrders || 0)} طلب`],
+      ['متوسط الطلب', toman(s.averageOrder || 0)],
+      ['المنتجات المبيعة', `${fa(s.itemsSold || 0)} قطعة`],
+      ['المنتجات', `${fa(s.products || 0)} موديل`],
+      ['العملاء', `${fa(s.customers || 0)} عميل`],
+      ['الرسائل', `${fa(s.messages || 0)} رسالة`],
     ];
     return `<div class="admin-stats">${cards
       .map(([label, value]) => `<div class="stat-card"><span>${label}</span><b>${value}</b></div>`)
@@ -244,30 +244,30 @@
     return `
       ${statCards()}
       <div class="card-box" style="margin-top:18px">
-        ${panelHead('آخرین سفارش‌ها', 'پنج سفارش تازه فروشگاه')}
+        ${panelHead('أحدث الطلبات', 'آخر خمسة طلبات في المتجر')}
         ${tableHTML(
           [
-            { label: 'شماره', cell: (o) => `<b>${esc(o.orderNumber)}</b>` },
-            { label: 'مشتری', cell: (o) => esc(o.customer?.name || '') },
-            { label: 'مبلغ', cell: (o) => toman(o.total) },
-            { label: 'تاریخ', cell: (o) => fmtDate(o.createdAt) },
-            { label: 'وضعیت', cell: (o) => `<span class="tag-mini ${o.status === 'delivered' ? 'on' : ''}">${STATUS[o.status] || o.status}</span>` },
+            { label: 'الرقم', cell: (o) => `<b>${esc(o.orderNumber)}</b>` },
+            { label: 'العميل', cell: (o) => esc(o.customer?.name || '') },
+            { label: 'المبلغ', cell: (o) => toman(o.total) },
+            { label: 'التاريخ', cell: (o) => fmtDate(o.createdAt) },
+            { label: 'الحالة', cell: (o) => `<span class="tag-mini ${o.status === 'delivered' ? 'on' : ''}">${STATUS[o.status] || o.status}</span>` },
           ],
           orders,
-          'هنوز سفارشی ثبت نشده است.',
+          'لم يُسجَّل أي طلب بعد.',
           { actions: false }
         )}
       </div>
       <div class="card-box" style="margin-top:18px">
-        ${panelHead('موجودی کم', 'مدل‌هایی که باید سفارش بدهید')}
+        ${panelHead('مخزون منخفض', 'موديلات تحتاج إعادة طلب')}
         ${tableHTML(
           [
-            { label: 'محصول', cell: (p) => `<b>${esc(p.name)}</b>` },
-            { label: 'موجودی', cell: (p) => `${fa(p.stock)} عدد` },
-            { label: 'قیمت', cell: (p) => toman(p.price) },
+            { label: 'المنتج', cell: (p) => `<b>${esc(p.name)}</b>` },
+            { label: 'المخزون', cell: (p) => `${fa(p.stock)} عدد` },
+            { label: 'السعر', cell: (p) => toman(p.price) },
           ],
           low,
-          'همه مدل‌ها موجودی کافی دارند.',
+          'كل الموديلات لديها مخزون كافٍ.',
           { actions: false }
         )}
       </div>`;
@@ -288,23 +288,23 @@
             ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${v}</option>`).join('')}
           </select>
         </td>
-        <td><div class="admin-actions"><button class="icon-act danger" data-order-del="${esc(o.id || o.orderNumber)}" aria-label="حذف سفارش">${ICONS.trash}</button></div></td>
+        <td><div class="admin-actions"><button class="icon-act danger" data-order-del="${esc(o.id || o.orderNumber)}" aria-label="حذف طلب">${ICONS.trash}</button></div></td>
       </tr>`
     );
     const body = rows.length
       ? `<div class="table-wrap"><table class="data"><thead><tr>
-          <th>شماره سفارش</th><th>مشتری</th><th>موبایل</th><th>شهر</th><th>اقلام</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th><th>مدیریت</th>
+          <th>رقم الطلب</th><th>العميل</th><th>الجوال</th><th>المدينة</th><th>المنتجات</th><th>المبلغ</th><th>التاريخ</th><th>الحالة</th><th>إدارة</th>
         </tr></thead><tbody>${rows.join('')}</tbody></table></div>`
-      : '<div class="empty-state" style="padding:34px 10px"><p>سفارشی ثبت نشده است.</p></div>';
+      : '<div class="empty-state" style="padding:34px 10px"><p>لا طلبات مسجّلة.</p></div>';
     return `<div class="card-box">
       ${panelHead(
-        'سفارش‌های ثبت‌شده',
-        `${fa((state.data.orders || []).length)} سفارش`,
-        `<select class="select" id="order-filter" aria-label="فیلتر وضعیت" style="min-width:170px">
-          <option value="">همه وضعیت‌ها</option>
+        'الطلبات المسجّلة',
+        `${fa((state.data.orders || []).length)} طلب`,
+        `<select class="select" id="order-filter" aria-label="تصفية الحالة" style="min-width:170px">
+          <option value="">كل الحالات</option>
           ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${state.orderFilter === k ? 'selected' : ''}>${v}</option>`).join('')}
         </select>
-        <button class="btn btn-light btn-sm" id="refresh-all">به‌روزرسانی</button>`
+        <button class="btn btn-light btn-sm" id="refresh-all">تحديث</button>`
       )}
       ${body}
     </div>`;
@@ -319,14 +319,14 @@
         `${fa(rows.length)} مورد`,
         `<button class="btn btn-dark btn-sm" data-new="${id}">${ICONS.plus} افزودن ${cfg.single}</button>`
       )}
-      ${tableHTML(cfg.columns, rows, `هنوز ${cfg.single}‌ای ثبت نشده است.`)}
+      ${tableHTML(cfg.columns, rows, `لا يوجد ${cfg.single} بعد.`)}
     </div>`;
   }
 
   function renderMessages() {
     const rows = state.data.messages || [];
     const body = rows.length
-      ? `<div class="table-wrap"><table class="data"><thead><tr><th>نوع</th><th>فرستنده</th><th>متن</th><th>تاریخ</th><th>وضعیت</th><th>مدیریت</th></tr></thead><tbody>
+      ? `<div class="table-wrap"><table class="data"><thead><tr><th>النوع</th><th>المرسل</th><th>النص</th><th>التاريخ</th><th>الحالة</th><th>إدارة</th></tr></thead><tbody>
         ${rows
           .map(
             (m) => `<tr>
@@ -334,30 +334,30 @@
               <td>${esc(m.name || m.email || '—')}</td>
               <td style="max-width:340px">${esc(m.body || m.email || '')}</td>
               <td>${fmtDate(m.createdAt)}</td>
-              <td><span class="tag-mini ${m.handled ? 'on' : ''}">${m.handled ? 'بررسی شد' : 'بررسی نشده'}</span></td>
+              <td><span class="tag-mini ${m.handled ? 'on' : ''}">${m.handled ? 'تمت المراجعة' : 'لم تُراجع'}</span></td>
               <td><div class="admin-actions">
-                <button class="icon-act" data-msg-handle="${esc(m.id)}" aria-label="بررسی شد">${ICONS.check}</button>
-                <button class="icon-act danger" data-msg-del="${esc(m.id)}" aria-label="حذف پیام">${ICONS.trash}</button>
+                <button class="icon-act" data-msg-handle="${esc(m.id)}" aria-label="تمت المراجعة">${ICONS.check}</button>
+                <button class="icon-act danger" data-msg-del="${esc(m.id)}" aria-label="حذف الرسالة">${ICONS.trash}</button>
               </div></td>
             </tr>`
           )
           .join('')}
       </tbody></table></div>`
-      : '<div class="empty-state" style="padding:34px 10px"><p>پیامی ثبت نشده است.</p></div>';
-    return `<div class="card-box">${panelHead('پیام‌ها و خبرنامه', `${fa(rows.length)} مورد`)}${body}</div>`;
+      : '<div class="empty-state" style="padding:34px 10px"><p>لا رسائل مسجّلة.</p></div>';
+    return `<div class="card-box">${panelHead('الرسائل والنشرة', `${fa(rows.length)} رسالة`)}${body}</div>`;
   }
 
   function renderCustomers() {
     const rows = state.data.customers || [];
-    return `<div class="card-box">${panelHead('مشتریان', `${fa(rows.length)} نفر`)}
+    return `<div class="card-box">${panelHead('العملاء', `${fa(rows.length)} عميل`)}
       ${tableHTML(
         [
           { label: 'نام', cell: (c) => `<b>${esc(c.name)}</b>` },
-          { label: 'ایمیل', cell: (c) => `<span style="direction:ltr;display:inline-block">${esc(c.email)}</span>` },
-          { label: 'موبایل', cell: (c) => `<span style="direction:ltr;display:inline-block">${esc(c.phone || '—')}</span>` },
+          { label: 'البريد الإلكتروني', cell: (c) => `<span style="direction:ltr;display:inline-block">${esc(c.email)}</span>` },
+          { label: 'الجوال', cell: (c) => `<span style="direction:ltr;display:inline-block">${esc(c.phone || '—')}</span>` },
         ],
         rows,
-        'مشتری ثبت‌نام‌شده‌ای نیست.',
+        'لا عملاء مسجّلين.',
         { actions: false }
       )}
     </div>`;
@@ -367,13 +367,13 @@
     const st = state.data.settings || {};
     const cfg = FORMS.settings;
     return `<div class="card-box">
-      ${panelHead('تنظیمات سایت', 'نام، تلفن، نشانی و ساعات کاری فروشگاه')}
+      ${panelHead('إعدادات الموقع', 'اسم المتجر والهاتف والعنوان وساعات العمل')}
       <form id="settings-form" class="form-grid" novalidate>
         ${cfg.fields.map((f) => fieldHTML(f, st)).join('')}
         <div class="field full"><div class="field-error" id="settings-error"></div></div>
         <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-dark" type="submit">ذخیره تنظیمات</button>
-          <button class="btn btn-light" type="button" id="settings-reset">بازگردانی مقادیر فعلی</button>
+          <button class="btn btn-dark" type="submit">حفظ الإعدادات</button>
+          <button class="btn btn-light" type="button" id="settings-reset">استعادة القيم المحفوظة</button>
         </div>
       </form>
     </div>`;
@@ -453,13 +453,13 @@
     editing = { section, item };
     const isSettings = section === 'settings';
     $('#modal').innerHTML = `
-      <h3>${item ? `ویرایش ${cfg.single}` : `افزودن ${cfg.single}`}</h3>
+      <h3>${item ? `تعديل ${cfg.single}` : `إضافة ${cfg.single}`}</h3>
       <p class="modal-sub">${esc(cfg.note || '')}</p>
       <form id="editor-form" class="form-grid" novalidate>
         ${cfg.fields.map((f) => fieldHTML(f, item)).join('')}
         <div class="field full"><div class="field-error" id="editor-error"></div></div>
         <div class="field full modal-foot">
-          <button class="btn btn-dark" type="submit">${isSettings ? 'ذخیره تنظیمات' : item ? 'ذخیره تغییرات' : 'ثبت'}</button>
+          <button class="btn btn-dark" type="submit">${isSettings ? 'حفظ الإعدادات' : item ? 'حفظ التعديلات' : 'تسجيل'}</button>
           <button class="btn btn-light" type="button" id="editor-cancel">انصراف</button>
         </div>
       </form>`;
@@ -498,13 +498,13 @@
     if (errBox) errBox.textContent = '';
     const missing = cfg.fields.find((f) => f.required && !String(body[f.name] == null ? '' : body[f.name]).trim());
     if (missing) {
-      showError(`«${missing.label}» را کامل وارد کنید.`);
+      showError(`«${missing.label}» مطلوب.`);
       form.querySelector(`[name="${missing.name}"]`)?.focus();
       return;
     }
     const badNumber = cfg.fields.find((f) => f.type === 'number' && String(body[f.name]).trim() !== '' && Number.isNaN(Number(body[f.name])));
     if (badNumber) {
-      showError(`«${badNumber.label}» باید عدد باشد.`);
+      showError(`«${badNumber.label}» يجب أن يكون رقمًا.`);
       form.querySelector(`[name="${badNumber.name}"]`)?.focus();
       return;
     }
@@ -515,18 +515,18 @@
         D.applyContent({ settings: saved });
         state.data.settings = saved;
         N.renderFooter();
-        N.toast('تنظیمات ذخیره شد', 'ok');
+        N.toast('تم حفظ الإعدادات', 'ok');
         closeEditor();
         renderPanel();
         return;
       }
       const path = item ? `/admin/${section}/${encodeURIComponent(item.id || item.slug)}` : `/admin/${section}`;
       await N.api(path, { method: item ? 'PATCH' : 'POST', body: JSON.stringify(body) });
-      N.toast(item ? 'تغییرات ذخیره شد' : `${cfg.single} اضافه شد`, 'ok');
+      N.toast(item ? 'تم حفظ التعديلات' : `تمت إضافة ${cfg.single}`, 'ok');
       closeEditor();
       await refresh(section);
     } catch (err) {
-      showError(err.message || 'ذخیره نشد');
+      showError(err.message || 'لم يتم الحفظ');
     } finally {
       btn.disabled = false;
     }
@@ -540,7 +540,7 @@
       <h3>${esc(title)}</h3>
       <p>${esc(text)}</p>
       <div class="modal-foot">
-        <button class="btn btn-dark" id="confirm-yes">بله، حذف شود</button>
+        <button class="btn btn-dark" id="confirm-yes">بله، يُحذف</button>
         <button class="btn btn-light" id="confirm-no">انصراف</button>
       </div>`;
     $('#confirm-box').classList.remove('hidden');
@@ -621,14 +621,14 @@
         const section = state.tab;
         confirmDelete(
           `حذف ${FORMS[section].single}`,
-          `«${label}» برای همیشه حذف می‌شود. این کار برگشت‌پذیر نیست.`,
+          `سيُحذف «${label}» نهائيًا. لا يمكن التراجع عن هذا الإجراء.`,
           async () => {
             try {
               await N.api(`/admin/${section}/${encodeURIComponent(id)}`, { method: 'DELETE' });
-              N.toast('حذف شد', 'ok');
+              N.toast('تم الحذف', 'ok');
               await refresh(section);
             } catch (err) {
-              N.toast(err.message || 'حذف نشد', 'err');
+              N.toast(err.message || 'لم يتم الحذف', 'err');
             }
           }
         );
@@ -646,7 +646,7 @@
     if (refreshBtn)
       refreshBtn.addEventListener('click', async () => {
         await refresh('orders');
-        N.toast('به‌روز شد');
+        N.toast('تم التحديث');
       });
 
     $$('[data-order]').forEach((sel) =>
@@ -656,7 +656,7 @@
             method: 'PATCH',
             body: JSON.stringify({ status: sel.value }),
           });
-          N.toast('وضعیت سفارش به‌روز شد', 'ok');
+          N.toast('تم تحديث حالة الطلب', 'ok');
           state.data.stats = await N.api('/admin/stats');
           renderNav();
         } catch (err) {
@@ -668,10 +668,10 @@
     $$('[data-order-del]').forEach((btn) =>
       btn.addEventListener('click', () => {
         const id = btn.dataset.orderDel;
-        confirmDelete('حذف سفارش', 'این سفارش از فهرست پنل حذف می‌شود. مطمئنید؟', async () => {
+        confirmDelete('حذف الطلب', 'سيُحذف هذا الطلب من اللوحة. هل أنت متأكد؟', async () => {
           try {
             await N.api(`/admin/orders/${encodeURIComponent(id)}`, { method: 'DELETE' });
-            N.toast('سفارش حذف شد', 'ok');
+            N.toast('طلب حذف شد', 'ok');
             await refresh('orders');
           } catch (err) {
             N.toast(err.message, 'err');
@@ -697,10 +697,10 @@
     $$('[data-msg-del]').forEach((btn) =>
       btn.addEventListener('click', () => {
         const id = btn.dataset.msgDel;
-        confirmDelete('حذف پیام', 'این پیام از فهرست پاک می‌شود.', async () => {
+        confirmDelete('حذف الرسالة', 'ستُحذف هذه الرسالة من القائمة.', async () => {
           try {
             await N.api(`/admin/messages/${encodeURIComponent(id)}`, { method: 'DELETE' });
-            N.toast('پیام حذف شد', 'ok');
+            N.toast('تم حذف الرسالة', 'ok');
             await refresh('messages');
           } catch (err) {
             N.toast(err.message, 'err');
@@ -715,7 +715,7 @@
     if (resetBtn)
       resetBtn.addEventListener('click', () => {
         renderPanel();
-        N.toast('فرم به مقادیر ذخیره‌شده برگشت');
+        N.toast('أُعيدت القيم المحفوظة');
       });
   }
 
@@ -734,7 +734,7 @@
     show($('#admin-gate'), false);
     show($('#admin-dashboard'));
     show($('#admin-logout'));
-    $('#admin-subtitle').textContent = `وارد شده به عنوان ${user.name}`;
+    $('#admin-subtitle').textContent = `مسجّل الدخول باسم ${user.name}`;
     await loadAll();
     renderNav();
     renderPanel();
@@ -750,12 +750,12 @@
         body: JSON.stringify({ email: $('#admin-email').value, password: $('#admin-password').value }),
       });
       if (res.user.role !== 'admin') {
-        N.toast('این حساب دسترسی مدیریت ندارد.', 'err');
+        N.toast('هذا الحساب لا يملك صلاحية الإدارة.', 'err');
         btn.disabled = false;
         return;
       }
       N.setSession(res);
-      N.toast('خوش آمدید', 'ok');
+      N.toast('أهلًا بك', 'ok');
       await boot();
     } catch (err) {
       N.toast(err.message, 'err');
@@ -766,7 +766,7 @@
   $('#admin-logout').addEventListener('click', () => {
     N.clearSession();
     showGate();
-    N.toast('از پنل خارج شدید');
+    N.toast('تم تسجيل الخروج');
   });
 
   $('#modal-backdrop').addEventListener('click', (e) => {
@@ -779,5 +779,5 @@
     }
   });
 
-  boot().catch((err) => N.toast(err.message || 'خطا در بارگذاری پنل', 'err'));
+  boot().catch((err) => N.toast(err.message || 'تعذّر تحميل اللوحة', 'err'));
 })();

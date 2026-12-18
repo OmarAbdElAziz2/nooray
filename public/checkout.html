@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>تکمیل سفارش | نورای</title>
+  <title>إتمام الطلب | نوراي</title>
   <meta name="theme-color" content="#f7c948">
   <link rel="preload" href="fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -17,9 +17,9 @@
       <div class="container">
         <div class="page-hero-inner">
           <div>
-            <nav class="breadcrumb"><a href="cart.html">سبد خرید</a><span>/</span><span>تکمیل سفارش</span></nav>
-            <h1>تکمیل سفارش</h1>
-            <p>اطلاعات گیرنده را کامل کنید؛ سفارش بعد از ثبت در پنل مدیریت دیده می‌شود.</p>
+            <nav class="breadcrumb"><a href="cart.html">سلة التسوق</a><span>/</span><span>إتمام الطلب</span></nav>
+            <h1>إتمام الطلب</h1>
+            <p>أكمل بيانات المستلم؛ يظهر الطلب في لوحة الإدارة بعد تسجيله.</p>
           </div>
           <span class="pill-note" id="checkout-items-count"></span>
         </div>
@@ -29,74 +29,74 @@
     <section class="container">
       <div class="cart-layout" id="checkout-layout">
         <div class="card-box">
-          <h3>اطلاعات گیرنده</h3>
+          <h3>بيانات المستلم</h3>
           <form id="checkout-form" class="form-grid" novalidate>
             <div class="field">
-              <label for="f-name">نام و نام خانوادگی</label>
-              <input id="f-name" name="name" required placeholder="مثلاً سارا محمدی" autocomplete="name">
+              <label for="f-name">الاسم الكامل</label>
+              <input id="f-name" name="name" required placeholder="مثال: سارة محمد" autocomplete="name">
             </div>
             <div class="field">
-              <label for="f-phone">شماره موبایل</label>
-              <input id="f-phone" name="phone" required inputmode="numeric" placeholder="09121234567" autocomplete="tel">
+              <label for="f-phone">رقم الجوال</label>
+              <input id="f-phone" name="phone" required inputmode="numeric" placeholder="0551234567" autocomplete="tel">
             </div>
             <div class="field">
-              <label for="f-email">ایمیل (اختیاری)</label>
+              <label for="f-email">البريد الإلكتروني (اختياري)</label>
               <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
             </div>
             <div class="field">
-              <label for="f-city">شهر</label>
+              <label for="f-city">المدينة</label>
               <select id="f-city" name="city" required>
-                <option value="">انتخاب کنید</option>
-                <option>تهران</option><option>کرج</option><option>مشهد</option><option>اصفهان</option>
-                <option>شیراز</option><option>تبریز</option><option>اهواز</option><option>قم</option>
-                <option>رشت</option><option>یزد</option><option>کرمان</option><option>بندرعباس</option>
+                <option value="">اختر</option>
+                <option>الرياض</option><option>جدة</option><option>الدمام</option><option>مكة</option>
+                <option>المدينة المنورة</option><option>الخبر</option><option>أبها</option><option>تبوك</option>
+                <option>بريدة</option><option>الطائف</option><option>حائل</option><option>جيزان</option>
               </select>
             </div>
             <div class="field full">
-              <label for="f-address">نشانی کامل</label>
-              <textarea id="f-address" name="address" required placeholder="خیابان، کوچه، پلاک، واحد"></textarea>
+              <label for="f-address">العنوان الكامل</label>
+              <textarea id="f-address" name="address" required placeholder="الشارع، الحي، رقم المبنى، الشقة"></textarea>
             </div>
             <div class="field">
-              <label for="f-postal">کد پستی (اختیاری)</label>
-              <input id="f-postal" name="postalCode" inputmode="numeric" placeholder="1998745632">
+              <label for="f-postal">الرمز البريدي (اختياري)</label>
+              <input id="f-postal" name="postalCode" inputmode="numeric" placeholder="13325">
             </div>
             <div class="field">
-              <label for="f-note">یادداشت برای ارسال</label>
-              <input id="f-note" name="note" placeholder="مثلاً کادو پیچ شود">
+              <label for="f-note">ملاحظة للتوصيل</label>
+              <input id="f-note" name="note" placeholder="مثال: تغليف هدية">
             </div>
 
             <div class="field full">
-              <label>روش ارسال</label>
+              <label>طريقة التوصيل</label>
               <div class="radio-row" id="ship-row">
                 <label class="radio-card active">
                   <input type="radio" name="shippingMethod" value="post" checked>
-                  <span>پست پیشتاز<small>۳ تا ۵ روز کاری</small></span>
+                  <span>الشحن السريع<small>3 إلى 5 أيام عمل</small></span>
                 </label>
                 <label class="radio-card">
                   <input type="radio" name="shippingMethod" value="pickup">
-                  <span>تحویل حضوری در شعبه<small>بدون هزینه ارسال</small></span>
+                  <span>استلام من الفرع<small>بدون رسوم توصيل</small></span>
                 </label>
               </div>
             </div>
 
             <div class="field full">
-              <label>روش پرداخت</label>
+              <label>طريقة الدفع</label>
               <div class="radio-row" id="pay-row">
                 <label class="radio-card active">
                   <input type="radio" name="paymentMethod" value="online" checked>
-                  <span>پرداخت آنلاین<small>درگاه بانکی امن</small></span>
+                  <span>الدفع الإلكتروني<small>بوابة بنكية آمنة</small></span>
                 </label>
                 <label class="radio-card">
                   <input type="radio" name="paymentMethod" value="cod">
-                  <span>پرداخت در محل<small>فقط تهران</small></span>
+                  <span>الدفع عند الاستلام<small>الرياض وجدة والدمام</small></span>
                 </label>
               </div>
             </div>
 
             <div class="field full">
-              <button class="btn btn-dark btn-block" type="submit" id="submit-order">ثبت سفارش</button>
+              <button class="btn btn-dark btn-block" type="submit" id="submit-order">تأكيد الطلب</button>
               <p class="muted" style="font-size:11.5px;margin-top:8px">
-                این یک فروشگاه نمایشی است؛ پرداختی انجام نمی‌شود و سفارش فقط در پنل مدیریت ثبت می‌شود.
+                هذا متجر تجريبي؛ لا يتم أي دفع، ويُسجَّل الطلب في لوحة الإدارة فقط.
               </p>
             </div>
           </form>
@@ -108,12 +108,12 @@
         <div style="width:64px;height:64px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 14px">
           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f6b4f" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
         </div>
-        <h3 style="font-size:22px">سفارش شما ثبت شد</h3>
-        <p class="muted" style="margin-top:8px">شماره سفارش: <b id="success-number" style="color:var(--ink)"></b></p>
-        <p class="muted" style="margin-top:4px">مبلغ: <b id="success-total" style="color:var(--ink)"></b></p>
+        <h3 style="font-size:22px">تم تسجيل طلبك</h3>
+        <p class="muted" style="margin-top:8px">رقم الطلب: <b id="success-number" style="color:var(--ink)"></b></p>
+        <p class="muted" style="margin-top:4px">المبلغ: <b id="success-total" style="color:var(--ink)"></b></p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
-          <a class="btn btn-dark" href="account.html">دیدن سفارش‌های من</a>
-          <a class="btn btn-light" href="shop.html">ادامه خرید</a>
+          <a class="btn btn-dark" href="account.html">عرض طلباتي</a>
+          <a class="btn btn-light" href="shop.html">متابعة التسوق</a>
         </div>
       </div>
     </section>

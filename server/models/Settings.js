@@ -8,7 +8,7 @@ const settingsSchema = new mongoose.Schema(
   {
     key: { type: String, default: 'site', unique: true },
     brandName: { type: String, default: 'NOORAY' },
-    brandNameFa: { type: String, default: 'نورای' },
+    brandNameAr: { type: String, default: 'نوراي' },
     tagline: { type: String, default: '' },
     phone: { type: String, default: '' },
     phoneHref: { type: String, default: '' },
